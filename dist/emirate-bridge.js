@@ -1,12 +1,21 @@
 'use strict';
 const UAEI_MODE=location.pathname.includes('abu-dhabi')?'abu-dhabi':'dubai';
 const ABU_PROPERTIES=[['ADPI-P001','Saadiyat Cultural Residence','Saadiyat Island','Apartment',2,2850000,5.1],['ADPI-P002','Yas Waterfront Home','Yas Island','Apartment',1,1720000,5.7],['ADPI-P003','Al Reem Skyline Residence','Al Reem Island','Apartment',2,1950000,6.0],['ADPI-P004','Al Maryah Business Centre','Al Maryah Island','Office',0,4200000,5.9],['ADPI-P005','Khalifa City Garden Villa','Khalifa City','Villa',4,6100000,4.6],['ADPI-P006','Corniche Sea View Home','Abu Dhabi Corniche','Apartment',3,3450000,5.3],['ADPI-P007','Al Raha Beach Villa','Al Raha Beach','Villa',4,7800000,4.5],['ADPI-P008','Masdar Innovation Workspace','Masdar City','Office',0,2100000,6.4]];
+const ADPI_AR={
+  'Property Discovery':'اكتشاف العقارات','Verify Property':'التحقق من العقار','Finance & Escrow':'التمويل والضمان','Contracts & Ownership':'العقود والملكية','Project Verification':'التحقق من المشروع','Property Management':'إدارة العقار','Market Intelligence':'ذكاء السوق','Investors':'المستثمرون','Brokers & Developers':'الوسطاء والمطورون','AI Assistance':'مساعدة الذكاء الاصطناعي','Governance':'الحوكمة',
+  'Start a Service':'ابدأ خدمة','Watch ADPI Overview':'شاهد نظرة ADPI','Explore Property Services':'استكشف خدمات العقارات','My ADPI Dashboard':'لوحة تحكم ADPI','Live System Status':'حالة النظام المباشرة','Your Property Journey':'رحلتك العقارية','A to Z Process':'من البداية إلى النهاية','Key Performance (Pilot)':'مؤشرات الأداء (تجريبي)',
+  'Project Verification & Trust Signals':'التحقق من المشروع ومؤشرات الثقة','View Project Details':'عرض تفاصيل المشروع','Project verification details':'تفاصيل التحقق من المشروع','Verified Project':'مشروع موثق','Verified sample project':'مشروع تجريبي موثق','Trust & Verification Signals':'مؤشرات الثقة والتحقق','Developer Status':'حالة المطور','Project ID':'معرّف المشروع','Area':'المنطقة','Status':'الحالة','Active & Verified sample':'نشط وموثق تجريبياً','Continue with this property':'المتابعة بهذا العقار','Verify identity with UAE PASS demo':'التحقق من الهوية عبر نموذج UAE PASS',
+  'Register & Create Profile':'التسجيل وإنشاء الملف','Create or update your ADPI profile':'إنشاء أو تحديث ملف ADPI','Identity, Consent & Data Protection':'الهوية والموافقة وحماية البيانات','Identity Verification':'التحقق من الهوية','Consent Controls':'ضوابط الموافقة','Privacy & Security':'الخصوصية والأمان','Audit Trail':'سجل التدقيق','Manage My Consents':'إدارة موافقاتي','View Audit Trail':'عرض سجل التدقيق',
+  'Complete your journey for':'أكمل رحلتك إلى','Identity & consent':'الهوية والموافقة','Property request':'طلب العقار','Verify & route':'التحقق والتوجيه','Receipt & review':'الإيصال والمراجعة','Official follow-up':'المتابعة الرسمية','Journey purpose':'غرض الرحلة','Preferred viewing date':'تاريخ المعاينة المفضل','Payment route':'طريقة الدفع','Proposed offer / budget (AED)':'العرض المقترح / الميزانية (درهم)','Residency / investor status':'حالة الإقامة / المستثمر','Finance readiness':'الجاهزية للتمويل','Additional instructions':'تعليمات إضافية','Supporting documents':'المستندات الداعمة','Confirm this demonstration request':'تأكيد هذا الطلب التجريبي','Save dummy request & continue to verification':'حفظ الطلب التجريبي والمتابعة للتحقق','Previous':'السابق','Continue':'متابعة','Track application':'تتبع الطلب',
+  'Saadiyat Cultural Residence':'سكن السعديات الثقافي','Saadiyat Island':'جزيرة السعديات','Yas Waterfront Home':'منزل واجهة ياس البحرية','Yas Island':'جزيرة ياس','Al Reem Skyline Residence':'سكن أفق الريم','Al Reem Island':'جزيرة الريم','Al Maryah Business Centre':'مركز أعمال المارية','Al Maryah Island':'جزيرة المارية','Khalifa City Garden Villa':'فيلا حدائق مدينة خليفة','Khalifa City':'مدينة خليفة','Corniche Sea View Home':'منزل بإطلالة بحرية على الكورنيش','Abu Dhabi Corniche':'كورنيش أبوظبي','Al Raha Beach Villa':'فيلا شاطئ الراحة','Al Raha Beach':'شاطئ الراحة','Masdar Innovation Workspace':'مساحة عمل مصدر للابتكار','Masdar City':'مدينة مصدر','Apartment':'شقة','Villa':'فيلا','Office':'مكتب','bedrooms':'غرف نوم'
+};
+ADPI_AR['Back to UAEI']='العودة إلى UAEI';
 if(UAEI_MODE==='abu-dhabi'){
   demoProperties.splice(0,demoProperties.length,...ABU_PROPERTIES.map(x=>({id:x[0],name:x[1],area:x[2],type:x[3],beds:x[4],price:x[5],yield:x[6],status:'Verified sample'})));
 }
 function uaeiBrandText(value){
   if(UAEI_MODE!=='abu-dhabi'||!value)return value;
-  return value
+  let output=value
     .replace(/DLD\s*\/\s*RERA/g,'DMT / ADREC')
     .replace(/Dubai Property Intelligence/g,'Abu Dhabi Property Intelligence')
     .replace(/Dubai property/g,'Abu Dhabi property')
@@ -14,6 +23,11 @@ function uaeiBrandText(value){
     .replace(/Dubai real estate/g,'Abu Dhabi real estate')
     .replace(/\bDubai\b/g,'Abu Dhabi')
     .replace(/\bDPI\b/g,'ADPI');
+  if(typeof S!=='undefined'&&S.lang==='ar'){
+    output=output.replace(/دبي/g,'أبوظبي');
+    Object.entries(ADPI_AR).sort((a,b)=>b[0].length-a[0].length).forEach(([en,ar])=>{output=output.split(en).join(ar)});
+  }
+  return output;
 }
 function uaeiBrand(root){
   if(!root)return;

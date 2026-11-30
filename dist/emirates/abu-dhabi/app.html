@@ -46,7 +46,7 @@ const demoVerification=[['IDV-1042','Amina Hassan','Buyer','Identity matched','R
 const demoTransactions={buy:[['DPI-P002','Dubai Marina','AED 1,560,000','Finance readiness','In progress'],['DPI-P003','JVC','AED 1,190,000','Property comparison','Shortlisted']],sell:[['DPI-P001','Downtown Dubai','AED 2,450,000','Ownership documents','Ready'],['DPI-P004','Business Bay','AED 3,950,000','Market review','In progress']],handover:[['DPI-P005','Dubai Hills Estate','Villa','Inspection','Scheduled'],['DPI-P002','Dubai Marina','Apartment','Utilities activation','Pending']]};
 const key='dpi-local-demo-v3';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
 const S={lang:saved.lang||'en',route:'home',stage:0,slide:0,role:saved.role||'buyer',profile:saved.profile||{},consent:!!saved.consent,records:Array.isArray(saved.records)?saved.records:[],authenticated:sessionStorage.getItem('dpi-auth')==='1',guest:sessionStorage.getItem('dpi-guest')==='1',selectedService:'search',selectedProperty:null,processing:false,processed:false,accepted:false,log:[{time:time(),kind:'SYSTEM',msg:'Offline demonstration initialised — no real external connections.'}],seq:0,filters:{q:'',type:'all'},att:[],draft:{},lastReceipt:null,metricView:'pilot'};
-const requestedScreen=new URLSearchParams(location.search).get('screen');if(['home','property','journey','verify','rates','market','investors','buy','services','handover','ai','audit','register','dashboard'].includes(requestedScreen))S.route=requestedScreen;
+if(new URLSearchParams(location.search).get('lang')==='ar')S.lang='ar';const requestedScreen=new URLSearchParams(location.search).get('screen');if(['home','property','journey','verify','rates','market','investors','buy','services','handover','ai','audit','register','dashboard'].includes(requestedScreen))S.route=requestedScreen;
 const requestedStage=Number(new URLSearchParams(location.search).get('stage'));if(S.route==='journey'&&Number.isInteger(requestedStage)&&requestedStage>=0&&requestedStage<=4)S.stage=requestedStage;
 const requestedProperty=new URLSearchParams(location.search).get('property');if(demoProperties.some(p=>p.id===requestedProperty)){S.selectedProperty=requestedProperty;S.draft.ref=requestedProperty}
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -193,4 +193,4 @@ completeOnboarding=function(){
   toast('Profile saved — continue to property discovery');route('property');
 };
 render();
-</script><script src="portal-enhancements.js?v=20261130"></script><script src="../../emirate-bridge.js?v=20261130c"></script></body></html>
+</script><script src="portal-enhancements.js?v=20261130"></script><script src="../../emirate-bridge.js?v=20261130d"></script></body></html>
