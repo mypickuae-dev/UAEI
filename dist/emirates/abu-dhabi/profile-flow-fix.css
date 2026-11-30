@@ -1,0 +1,28 @@
+.profile-details input,
+.profile-details select,
+.profile-details button,
+.profile-details label {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.profile-details input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  accent-color: #b7801b;
+  cursor: pointer;
+}
+
+.portal-flow-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
