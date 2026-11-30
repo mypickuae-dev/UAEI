@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="portal-refresh.css">
 <link rel="stylesheet" href="reference-template.css">
 <link rel="stylesheet" href="replica-template.css">
+<link rel="stylesheet" href="adpi-flow-fix.css?v=20261130">
 <link rel="stylesheet" href="processing-v2.css?v=20261130">
 <link rel="stylesheet" href="booking-form-v2.css?v=20261130">
 <link rel="stylesheet" href="custom-dropdown.css?v=20261130">
@@ -172,5 +173,24 @@ function upgradeBookingConfirmation(){let row=document.querySelector('.booking-c
 const renderWithNativeControls=render;render=function(){renderWithNativeControls();upgradeBookingDropdowns();upgradeViewingCalendar();upgradeBookingConfirmation()};
 stage2=bookingProcessingStep;
 document.addEventListener('click',e=>{if(e.target.closest('[data-fn="uaepass"]')){e.preventDefault();e.stopImmediatePropagation();openUaePassDemo()}},true);
+function openProjectDetails(){
+  const p=demoProperties.find(x=>x.id===(S.selectedProperty||S.draft.ref))||demoProperties[0];
+  modal('Project verification details',`<div class="project-detail-modal"><span class="verified-pill">✓ Verified sample project</span><h2>${esc(p.name)}</h2><p class="muted">${esc(p.area)} · ${esc(p.type)} · ${p.beds} bedrooms</p><div class="project-detail-grid"><span><small>PROJECT REFERENCE</small><b>${esc(p.id)}</b></span><span><small>REGISTRY ROUTE</small><b>DMT / ADREC · Demo</b></span><span><small>DEVELOPER STATUS</small><b>Active · Sample</b></span><span><small>INDICATIVE VALUE</small><b>AED ${p.price.toLocaleString()}</b></span><span><small>ESCROW SIGNAL</small><b>Sample account recorded</b></span><span><small>LAST REVIEWED</small><b>Today · Demo</b></span></div><div class="project-trust-list"><p>✓ Project reference available for authorised validation</p><p>✓ Developer and mandate checks prepared</p><p>✓ Consent-led identity verification available</p><p>✓ No official approval is claimed by this demo</p></div><div class="flex"><button class="action" onclick="closeModal();S.selectedProperty='${esc(p.id)}';S.draft.ref='${esc(p.id)}';propertyAction('${esc(p.id)}')">Continue with this property</button><button class="ghost" onclick="openUaePassDemo()">Verify identity with UAE PASS demo</button></div></div>`);
+}
+exactVerify=function(){
+  const p=demoProperties.find(x=>x.id===(S.selectedProperty||S.draft.ref))||demoProperties[0];
+  return portalScreen('verify','Project Verification & Trust Signals','التحقق من المشروع ومؤشرات الثقة','Verify projects, developers and property details with official government data and clear trust indicators.','تحقق من المشاريع والمطورين وتفاصيل العقار عبر بيانات موثوقة ومؤشرات ثقة واضحة.',[['Official Project Checks','فحوصات رسمية'],['Developer Status','حالة المطور'],['Regulatory Signals','إشارات تنظيمية'],['Clear Trust Indicators','مؤشرات ثقة']],`<div class="verification-grid"><article class="project-card"><div class="project-photo skyline-thumb"></div><span class="verified-pill">✓ Verified Project</span><h2>${esc(p.name)}</h2><p><b>Developer:</b> Abu Dhabi Developments · Demo</p><p><b>Project ID:</b> ${esc(p.id)}</p><p><b>Area:</b> ${esc(p.area)}</p><p><b>Status:</b> Active & Verified sample</p><button class="action" onclick="openProjectDetails()">View Project Details</button></article><article><h2>Trust & Verification Signals</h2>${['Project reference prepared for ADREC','Developer status available','Escrow signal recorded','Regulatory review route identified','No sample compliance alerts'].map(x=>`<p class="checkline">✓ ${x}</p>`).join('')}</article><article class="status-seal"><b>✓</b><h2>Verified<br>& Compliant</h2><p>Demo status<br>Reviewed today</p></article></div>`);
+};
+completeOnboarding=function(){
+  if(!saveProfile(true))return;
+  const consent=!!document.getElementById('consent')?.checked;
+  if(!consent){toast(tr('Please accept the consent notice to continue','يرجى قبول إشعار الموافقة للمتابعة'));return}
+  S.consent=true;S.authenticated=true;S.guest=false;
+  sessionStorage.setItem('dpi-auth','1');sessionStorage.removeItem('dpi-guest');persist();
+  log('CONSENT','Profile and consent saved; selected property journey restored');
+  closeModal();
+  if(S.selectedProperty||S.draft.ref){S.draft.ref=S.selectedProperty||S.draft.ref;S.selectedProperty=S.draft.ref;S.selectedService='buy';S.stage=1;toast('Profile saved — continuing your selected property journey');route('journey');return}
+  toast('Profile saved — continue to property discovery');route('property');
+};
 render();
-</script><script src="portal-enhancements.js?v=20261130"></script><script src="../../emirate-bridge.js?v=20261130b"></script></body></html>
+</script><script src="portal-enhancements.js?v=20261130"></script><script src="../../emirate-bridge.js?v=20261130c"></script></body></html>
