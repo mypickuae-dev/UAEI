@@ -1,0 +1,72 @@
+/* DPI portal refresh: dashboard hierarchy inspired by premium property SaaS UI. */
+:root{--portal-radius:22px;--portal-line:rgba(126,163,188,.26);--portal-soft:#0d253a;--portal-strong:#081827}
+html body{font-size:16px!important;background:#061321!important}
+html body #app .main{min-height:100vh}
+html body #app .top{
+  height:84px!important;padding:0 clamp(24px,3vw,48px)!important;
+  background:rgba(6,19,33,.86)!important;border-bottom:1px solid rgba(216,173,104,.22)!important;
+  box-shadow:0 18px 50px rgba(1,8,15,.24)!important;backdrop-filter:blur(22px) saturate(1.2)!important;
+}
+html body #app .crumb b{font-size:15px!important;letter-spacing:-.01em}
+html body #app .crumb span{margin-top:5px!important;font-size:12px!important;color:#8ea7b9!important}
+html body #app .workspace{width:100%!important;max-width:1500px!important;padding:38px clamp(24px,4vw,64px) 72px!important}
+html body #app .smallbtn,html body #app .ghost,html body #app .action{
+  min-height:44px;padding:11px 17px!important;border-radius:12px!important;font-weight:700!important;
+  transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease!important;
+}
+html body #app button:hover{transform:translateY(-2px)}
+html body #app .smallbtn,html body #app .ghost{background:#102a40!important;border-color:#36536a!important}
+html body #app .action{background:linear-gradient(135deg,#f4d698,#c89a55)!important;border-color:#f0c77f!important;color:#102033!important;box-shadow:0 10px 28px rgba(202,155,82,.18)!important}
+html body #app .hero{
+  min-height:390px!important;padding:54px clamp(34px,5vw,74px)!important;border-radius:28px!important;
+  border:1px solid rgba(216,173,104,.5)!important;box-shadow:0 32px 90px rgba(1,9,17,.38),inset 0 1px rgba(255,255,255,.05)!important;
+}
+html body #app .hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.48;
+  background:linear-gradient(90deg,rgba(216,173,104,.06) 1px,transparent 1px),linear-gradient(rgba(98,201,223,.04) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(90deg,#000,transparent 82%);
+}
+html body #app .hero h1{font-size:clamp(46px,5.2vw,76px)!important;line-height:.98!important;letter-spacing:-.045em!important;max-width:940px!important;margin:18px 0!important}
+html body #app .hero p{font-size:17px!important;line-height:1.75!important;max-width:760px!important;color:#c9d8e3!important}
+html body #app .hero .pill{padding:9px 14px!important;font-size:11px!important;letter-spacing:.14em!important}
+html body #app .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin:20px 0 26px!important}
+html body #app .metric{
+  min-height:138px!important;padding:25px!important;border-radius:20px!important;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#132f48,#0a2034)!important;border:1px solid var(--portal-line)!important;
+  box-shadow:0 18px 45px rgba(1,10,18,.25)!important;
+}
+html body #app .metric:after{content:"";position:absolute;right:-30px;bottom:-42px;width:120px;height:120px;border:1px solid rgba(216,173,104,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(216,173,104,.035)}
+html body #app .metric strong{font:500 42px/1 Georgia,serif!important;color:#f6ddb0!important;margin-top:18px!important}
+html body #app .metric span{font-size:13px!important;color:#94adbf!important}
+html body #app .card,html body #app .servicecard{
+  border-radius:var(--portal-radius)!important;border:1px solid var(--portal-line)!important;
+  background:linear-gradient(145deg,rgba(18,45,69,.96),rgba(8,27,44,.96))!important;
+  box-shadow:0 22px 58px rgba(1,9,17,.24),inset 0 1px rgba(255,255,255,.035)!important;
+}
+html body #app .card{padding:28px!important}
+html body #app .sectionhead{margin:44px 0 18px!important}
+html body #app .sectionhead h2{font-size:clamp(28px,2.5vw,40px)!important;letter-spacing:-.035em!important}
+html body #app .sectionhead p{font-size:14px!important;color:#8fa8ba!important}
+html body #app .cards{gap:18px!important}
+html body #app .servicecard{min-height:205px!important;padding:26px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+html body #app .servicecard:hover{border-color:rgba(216,173,104,.72)!important;box-shadow:0 28px 70px rgba(1,9,17,.34)!important}
+html body #app .servicecard .symbol{width:52px!important;height:52px!important;border-radius:16px!important;font-size:24px!important;margin-bottom:22px!important}
+html body #app .servicecard b{font:600 20px/1.2 Georgia,serif!important}
+html body #app .servicecard small{font-size:13px!important;line-height:1.6!important;margin-top:9px!important}
+html body #app .flowline{gap:9px!important;padding:6px 0!important}
+html body #app .flowline .node{min-height:110px!important;display:grid!important;place-content:center!important;border-radius:16px!important;background:#0a2033!important;border-color:#2d4b62!important}
+html body #app .flowline .node b{color:#efd08a!important}
+html body #app .progress{gap:10px!important;padding:7px!important;border:1px solid rgba(126,163,188,.18);border-radius:18px;background:rgba(5,19,32,.48)}
+html body #app .step{min-height:74px!important;padding:14px 16px!important;border-radius:13px!important;background:#0c2438!important}
+html body #app .step.active{background:linear-gradient(135deg,#6b5030,#9c7441)!important;border-color:#e0b970!important}
+html body #app table{font-size:14px!important}
+html body #app th{padding:16px!important;color:#e9c982!important;background:rgba(4,17,29,.46)}
+html body #app td{padding:18px 16px!important}
+html body #app tbody tr{transition:background .18s ease}
+html body #app tbody tr:hover{background:rgba(98,201,223,.055)}
+html body #app .tag{padding:7px 10px!important;border-radius:999px!important;font-weight:700!important}
+html body .modal{border-radius:24px!important;box-shadow:0 40px 110px rgba(0,7,14,.6)!important}
+html body .modalback{backdrop-filter:blur(12px)!important}
+html body #app .field input,html body #app .field select,html body #app .field textarea,html body #app .search{min-height:48px!important;border-radius:12px!important;font-size:15px!important}
+html body #app .note{padding:16px 18px!important;border-radius:12px!important;font-size:13px!important}
+@media(max-width:1080px){html body #app .metrics{grid-template-columns:repeat(2,1fr)!important}html body #app .cards{grid-template-columns:repeat(2,1fr)!important}html body #app .hero h1{font-size:clamp(40px,7vw,64px)!important}}

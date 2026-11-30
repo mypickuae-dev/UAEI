@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    const directApp=new URL('app.html',location.href);
+    for(const [key,value] of new URLSearchParams(location.search))directApp.searchParams.set(key,value);
+    directApp.searchParams.set('v','direct-controls-20261130');
+    location.replace(directApp.href);
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071421">
+  <title>DPI — Dubai Property Intelligence</title>
+  <style>
+    html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;background:#071421}
+    body{overflow:hidden}
+  </style>
+</head>
+<body>
+<iframe id="dpi-app" src="app.html?v=20261130-journey-form" title="DPI interactive demo"></iframe>
+<script>
+const frame=document.querySelector('#dpi-app');
+const init=()=>{
+  if(frame.dataset.enhanced==='1')return;
+  frame.dataset.enhanced='1';
+  const doc=frame.contentDocument;
+  doc.title='DPI — Dubai Property Intelligence';
+  const enhanceSlides=()=>{
+    const screen=doc.querySelector('#slideScreen');
+    if(!screen||screen.dataset.dpiImage==='1')return;
+    const selected=doc.querySelector('.thumb.on');
+    const page=Math.max(1,Math.min(42,Number(selected?.textContent?.trim())||1));
+    screen.dataset.dpiImage='1';
+    screen.innerHTML=`<img class="adpi-slide-image" src="assets/slide-${String(page).padStart(2,'0')}.jpg" alt="DPI presentation page ${page}">`;
+  };
+  enhanceSlides();
+  new MutationObserver(enhanceSlides).observe(doc.body,{childList:true,subtree:true});
+  const closeMenu=()=>doc.body.classList.remove('adpi-menu-open');
+  const ensureMenu=()=>{
+    const top=doc.querySelector('#topbar');
+    if(!top||doc.querySelector('#adpi-menu-toggle'))return;
+    const btn=doc.createElement('button');
+    btn.id='adpi-menu-toggle';btn.className='adpi-menu-toggle';btn.type='button';
+    btn.setAttribute('aria-label','Open DPI menu');btn.innerHTML='<strong>DPI</strong><span>Menu</span>';
+    top.prepend(btn);
+  };
+  ensureMenu();
+  new MutationObserver(ensureMenu).observe(doc.querySelector('#topbar'),{childList:true});
+  const scrim=doc.createElement('button');
+  scrim.className='adpi-menu-scrim';scrim.type='button';scrim.setAttribute('aria-label','Close menu');
+  doc.body.append(scrim);
+  doc.addEventListener('click',event=>{
+    if(event.target.closest('#adpi-menu-toggle')){doc.body.classList.toggle('adpi-menu-open');return}
+    if(event.target.closest('.navbtn')||event.target.closest('.adpi-menu-scrim'))closeMenu();
+  });
+  const makeHome=()=>{
+    const button=doc.querySelector('[data-fn="reset"]');
+    if(button){button.textContent='Home';button.setAttribute('aria-label','Return to Overview')}
+  };
+  makeHome();
+  new MutationObserver(makeHome).observe(doc.querySelector('#topbar'),{childList:true});
+  const syncOnboarding=()=>{
+    if(!doc.querySelector('.navbtn.active[data-route="register"]'))return;
+    doc.querySelectorAll('[data-fn="saveProfile"],[data-fn="consentSave"]').forEach(button=>{
+      button.textContent='Save & continue to Overview';
+      button.dataset.fn='completeOnboarding';
+    });
+  };
+  syncOnboarding();
+  new MutationObserver(syncOnboarding).observe(doc.querySelector('#view'),{childList:true,subtree:true});
+  doc.addEventListener('click',event=>{
+    if(!event.target.closest('[data-fn="completeOnboarding"]'))return;
+    event.preventDefault();event.stopImmediatePropagation();frame.contentWindow.completeOnboarding();
+  },true);
+  doc.addEventListener('click',event=>{
+    if(!event.target.closest('[data-fn="reset"]'))return;
+    event.preventDefault();event.stopImmediatePropagation();frame.contentWindow.route('home');
+  },true);
+  let presentationTimer=null;
+  const isPresentation=()=>!!doc.querySelector('.navbtn.active[data-route="slides"]');
+  const advancePresentation=()=>{
+    if(!isPresentation())return;
+    const thumbs=[...doc.querySelectorAll('.thumb')].filter(button=>Number(button.textContent.trim())<=42);
+    const current=thumbs.findIndex(button=>button.classList.contains('on'));
+    if(thumbs.length)thumbs[(current+1+thumbs.length)%thumbs.length].click();
+  };
+  const syncPresentation=()=>{
+    if(isPresentation()&&!presentationTimer)presentationTimer=setInterval(advancePresentation,5200);
+    if(!isPresentation()&&presentationTimer){clearInterval(presentationTimer);presentationTimer=null}
+  };
+  syncPresentation();
+  new MutationObserver(syncPresentation).observe(doc.body,{childList:true,subtree:true});
+  const inspector=doc.createElement('button');
+  inspector.type='button';inspector.className='dpi-inspector-toggle';inspector.title='System Inspector';
+  const setInspector=open=>{
+    doc.body.classList.toggle('dpi-inspector-open',open);inspector.textContent=open?'›':'‹';
+    inspector.setAttribute('aria-label',open?'Close System Inspector':'Open System Inspector');
+    inspector.setAttribute('aria-expanded',String(open));
+  };
+  setInspector(false);
+  inspector.addEventListener('click',()=>setInspector(!doc.body.classList.contains('dpi-inspector-open')));
+  doc.addEventListener('keydown',event=>{if(event.key==='Escape')setInspector(false)});
+  doc.addEventListener('click',event=>{if(event.target.closest('.navbtn,[data-route]'))setInspector(false)});
+  doc.body.append(inspector);
+};
+frame.addEventListener('load',init);
+if(frame.contentDocument?.readyState==='complete'&&frame.contentWindow.location.href.includes('app.html'))init();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.booking-confirm-button {
+  width: 100% !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  font: inherit !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+.booking-confirm-button > span:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.booking-confirm-button b { color: #10283c !important; }
+.booking-confirm-button small { color: #526778 !important; }

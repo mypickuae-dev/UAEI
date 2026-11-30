@@ -1,0 +1,40 @@
+/* High-contrast popups: ivory/gold identity with readable near-black content. */
+.modalback {
+  background: rgba(12, 9, 6, 0.72) !important;
+  backdrop-filter: blur(5px);
+}
+.modal {
+  background: linear-gradient(145deg, #fffdf7, #f3e4c9) !important;
+  border: 1px solid #b88943 !important;
+  color: #172035 !important;
+  box-shadow: 0 28px 80px rgba(34, 22, 9, 0.42) !important;
+  backdrop-filter: none !important;
+}
+.modal h2, .modal h3, .modal h4, .modal b, .modal strong,
+.modal p, .modal span, .modal label, .modal td, .modal th,
+.modal li, .modal pre { color: #172035 !important; }
+.modal .muted, .modal .item p { color: #675a47 !important; }
+.modal .item { border-bottom-color: #cdb78f !important; }
+.modal .note {
+  background: #ead8b8 !important;
+  border-left-color: #b6873b !important;
+  color: #4b3822 !important;
+}
+.modal .note * { color: #4b3822 !important; }
+.modal .field input, .modal .field select, .modal .field textarea {
+  background: #fff !important;
+  border-color: #aa854e !important;
+  color: #172035 !important;
+}
+.modal .smallbtn, .modal .ghost {
+  background: #2a1d10 !important;
+  border-color: #b88943 !important;
+  color: #fff8e8 !important;
+}
+.modal .smallbtn:hover, .modal .ghost:hover { background: #483019 !important; }
+.modal .action {
+  background: linear-gradient(130deg, #f0d48d, #b78439) !important;
+  color: #24180d !important;
+}
+.modal .tag { background: #d9be8d !important; color: #3c2b17 !important; }
+.modal .tag.green { background: #cfe5d7 !important; color: #24543f !important; }

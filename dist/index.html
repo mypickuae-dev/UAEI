@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092942">
+  <title>UAEI — UAE Intelligence</title>
+  <link rel="stylesheet" href="uaei.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="UAE Intelligence home"><span class="brand-mark">UI</span><span><b>UAEI</b><small>UAE Intelligence</small></span></a>
+    <nav><a class="active" href="#home" data-en="Home" data-ar="الرئيسية">Home</a><a href="#services" data-en="Services" data-ar="الخدمات">Services</a><a href="#journeys" data-en="Opportunities" data-ar="الفرص">Opportunities</a><a href="#how" data-en="How It Works" data-ar="كيف تعمل">How It Works</a><a href="#support" data-en="Support" data-ar="الدعم">Support</a></nav>
+    <div class="head-actions"><button id="langBtn" class="text-btn">العربية</button><button class="outline" data-action="signin">Sign In</button><button class="primary" data-action="register">Register</button></div>
+  </header>
+
+  <main id="home">
+    <div class="context-bar"><span data-en="A proposed connected UAE experience" data-ar="تجربة إماراتية مترابطة مقترحة">A proposed connected UAE experience</span><label><span>⌖</span><select class="emirate-select" aria-label="Choose an emirate"></select></label></div>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">UNITED ARAB EMIRATES INTELLIGENCE</span><h1 data-en="Your UAE journey, connected." data-ar="رحلتك في الإمارات، مترابطة.">Your UAE journey,<br>connected.</h1><p data-en="Explore services, discover opportunities and manage your next steps with trusted digital guidance and human support." data-ar="استكشف الخدمات والفرص وأدر خطواتك التالية بإرشاد رقمي موثوق ودعم بشري.">Explore services, discover opportunities and manage your next steps with trusted digital guidance and human support.</p><div class="actions"><button class="primary large" data-action="explore">Explore Services</button><button class="outline large" data-action="advisor">Talk to an Advisor</button></div></div>
+      <aside class="support-panel"><header>✦ <span data-en="AI + Human Support" data-ar="دعم ذكي وبشري">AI + Human Support</span></header><button data-action="options"><b>▣</b><span data-en="Get personalised options" data-ar="احصل على خيارات مخصصة">Get personalised options</span><i>›</i></button><button data-action="advisor"><b>♙</b><span data-en="Speak to a specialist" data-ar="تحدث إلى مختص">Speak to a specialist</span><i>›</i></button><button data-action="workspace"><b>▤</b><span data-en="Manage your next steps" data-ar="أدر خطواتك التالية">Manage your next steps</span><i>›</i></button></aside>
+    </section>
+
+    <section class="finder" id="services"><div class="finder-tabs"><button class="active">▦ <span data-en="All Services" data-ar="جميع الخدمات">All Services</span></button><button>⌂ <span data-en="Property" data-ar="العقارات">Property</span></button><button>▣ <span data-en="Business" data-ar="الأعمال">Business</span></button><button>♙ <span data-en="Living" data-ar="المعيشة">Living</span></button><button>▥ <span data-en="Investment" data-ar="الاستثمار">Investment</span></button></div><div class="finder-row"><label class="search"><span>⌕</span><input id="serviceSearch" placeholder="What would you like to do today?"></label><label class="select-wrap"><span>⌖</span><select class="emirate-select"></select></label><button class="primary search-btn" data-action="search">⌕ Search</button></div><div id="searchResults" class="search-results" hidden></div></section>
+
+    <section class="journey-choice" id="journeys"><h2 data-en="Choose your journey" data-ar="اختر رحلتك">Choose your journey</h2><div><button>♙ Citizen</button><button>▣ Resident</button><button>▥ Investor</button><button>✈ Visitor</button></div></section>
+    <section class="services"><header><h2 data-en="Explore services" data-ar="استكشف الخدمات">Explore services</h2><button class="text-btn" data-action="explore">View all services</button></header><div id="serviceCards"></div></section>
+    <section class="bottom-grid" id="how"><article class="continue-card"><h2 data-en="Continue your journey" data-ar="تابع رحلتك">Continue your journey</h2><div><span><b>1</b><strong>Explore options</strong><small>Find the right services and opportunities.</small></span><span><b>2</b><strong>Connect with specialists</strong><small>Get expert guidance and personalised support.</small></span><span><b>3</b><strong>Track your progress</strong><small>Stay updated and move forward.</small></span></div><button class="primary" data-action="explore">Start a Journey</button></article><article class="workspace-card" id="support"><h2 data-en="Your personal workspace" data-ar="مساحتك الشخصية">Your personal workspace</h2><div><b>▤</b><p data-en="Keep your enquiries, documents and next steps in one secure place." data-ar="احتفظ باستفساراتك ومستنداتك وخطواتك التالية في مكان آمن واحد.">Keep your enquiries, documents and next steps in one secure place.</p></div><button class="outline" data-action="register">Create Your Account</button><button class="primary ask" data-action="advisor">✦ Ask UAEI</button></article></section>
+  </main>
+  <footer><span>About UAEI &nbsp; | &nbsp; Privacy &nbsp; | &nbsp; Contact</span><span>UAE INTELLIGENCE</span><span>Independent concept interface</span></footer>
+  <div id="modal"></div><div id="toast"></div>
+  <script src="uaei.js"></script>
+</body>
+</html>
