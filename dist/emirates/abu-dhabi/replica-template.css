@@ -12,6 +12,7 @@ html body #app .top{height:150px!important;padding:0 36px 76px!important;grid-te
 .replica-nav{position:absolute;left:14px;right:14px;bottom:5px;height:70px;display:grid;grid-template-columns:repeat(12,1fr);border:1px solid #d7c6a7;border-radius:14px;background:linear-gradient(#fffdf8,#f6efe3);box-shadow:0 8px 20px rgba(91,65,27,.12);overflow:hidden}
 .replica-nav button{border:0;border-right:1px solid #ddd2c0;background:transparent;color:#172638;padding:7px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:10px;line-height:1.08}
 .replica-nav button:last-child{border:0}.replica-nav button b{font-size:22px;color:#a47419}.replica-nav button.active{background:linear-gradient(145deg,#e5c263,#a97818);color:#fff;box-shadow:inset 0 0 16px rgba(85,53,4,.25)}.replica-nav button.active b{color:#fff}
+.replica-nav button img{display:block;width:39px;height:33px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(72,45,4,.28));transition:.18s}.replica-nav button:hover img{transform:translateY(-2px) scale(1.04)}.replica-nav button.active img{filter:drop-shadow(0 4px 6px rgba(45,25,0,.4)) brightness(1.08)}
 html body #app .workspace{padding:10px 14px 0!important;max-width:none!important;width:100%!important;color:var(--ink)!important}
 .replica-dashboard{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px}
 .replica-main{min-width:0}
