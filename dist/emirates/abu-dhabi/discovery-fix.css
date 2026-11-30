@@ -1,0 +1,30 @@
+.property-compare-modal article h2 {
+  color: #14283a !important;
+  font-weight: 700;
+  text-shadow: none !important;
+}
+
+.property-compare-modal article p {
+  color: #4f6575 !important;
+}
+
+.property-compare-modal article > strong,
+.property-compare-modal article > div span,
+.property-compare-modal article > div b {
+  color: #17243a !important;
+}
+
+.property-compare-modal article {
+  background: linear-gradient(155deg, #fffdf8, #f4e8cf) !important;
+}
+
+.real-filters,
+.real-filters select,
+.real-filters button,
+.exact-search,
+.exact-search input,
+.exact-search button {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto !important;
+}
