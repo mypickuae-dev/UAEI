@@ -4,6 +4,60 @@ const ABU_PROPERTIES=[['ADPI-P001','Saadiyat Cultural Residence','Saadiyat Islan
 if(UAEI_MODE==='abu-dhabi'){
   demoProperties.splice(0,demoProperties.length,...ABU_PROPERTIES.map(x=>({id:x[0],name:x[1],area:x[2],type:x[3],beds:x[4],price:x[5],yield:x[6],status:'Verified sample'})));
 }
-function uaeiBrand(root){if(!root)return;let walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let nodes=[],n;while(n=walker.nextNode())nodes.push(n);nodes.forEach(node=>{if(node.parentElement?.closest('script,style'))return;let text=node.nodeValue;if(UAEI_MODE==='abu-dhabi')text=text.replaceAll('DLD / RERA','DMT / ADREC').replaceAll('DLD/RERA','DMT/ADREC').replaceAll('Dubai Property Intelligence','Abu Dhabi Property Intelligence').replaceAll('Dubai property','Abu Dhabi property').replaceAll('Dubai Market','Abu Dhabi Market').replaceAll('Dubai real estate','Abu Dhabi real estate').replaceAll('Dubai','Abu Dhabi').replaceAll('DPI','ADPI');node.nodeValue=text});document.title=UAEI_MODE==='abu-dhabi'?'ADPI — Abu Dhabi Property Intelligence':'DPI — Dubai Property Intelligence';if(!document.querySelector('.uaei-back')){let b=document.createElement('button');b.className='uaei-back';b.innerHTML='‹ <b>Back to UAEI</b>';b.onclick=()=>location.href='../../';let actions=document.querySelector('.portal-head-actions');actions?actions.prepend(b):document.body.appendChild(b)}}
-let baseRender=render;render=function(){baseRender();uaeiBrand(document.getElementById('app'))};
-let style=document.createElement('style');style.textContent=`.uaei-back{position:static!important;z-index:auto;border:1px solid #d8b45d;background:#092942;color:#fff;border-radius:9px;padding:10px 13px;box-shadow:none;font:700 13px Segoe UI;cursor:pointer;white-space:nowrap}.uaei-back b{color:#e8c36c}${UAEI_MODE==='abu-dhabi'?`.replica-hero{background-image:linear-gradient(90deg,#fff 0%,#ffffffec 34%,#fff0 66%),url('assets/adpi-skyline-photo.jpg')!important}.booking-header{background-image:linear-gradient(90deg,#fff 0%,#ffffffd8 44%,#fff0),url('assets/adpi-skyline-photo.jpg')!important}.replica-services>div>button:nth-child(1){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-1.jpg')!important}.replica-services>div>button:nth-child(2){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-2.jpg')!important}.replica-services>div>button:nth-child(3){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-3.jpg')!important}.replica-services>div>button:nth-child(4){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-4.jpg')!important}.replica-services>div>button:nth-child(5){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-5.jpg')!important}.replica-services>div>button:nth-child(6){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-6.jpg')!important}`:''}`;document.head.appendChild(style);render();
+function uaeiBrandText(value){
+  if(UAEI_MODE!=='abu-dhabi'||!value)return value;
+  return value
+    .replace(/DLD\s*\/\s*RERA/g,'DMT / ADREC')
+    .replace(/Dubai Property Intelligence/g,'Abu Dhabi Property Intelligence')
+    .replace(/Dubai property/g,'Abu Dhabi property')
+    .replace(/Dubai Market/g,'Abu Dhabi Market')
+    .replace(/Dubai real estate/g,'Abu Dhabi real estate')
+    .replace(/\bDubai\b/g,'Abu Dhabi')
+    .replace(/\bDPI\b/g,'ADPI');
+}
+function uaeiBrand(root){
+  if(!root)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  let node;
+  while(node=walker.nextNode())nodes.push(node);
+  nodes.forEach(textNode=>{
+    if(textNode.parentElement?.closest('script,style'))return;
+    const branded=uaeiBrandText(textNode.nodeValue);
+    if(branded!==textNode.nodeValue)textNode.nodeValue=branded;
+  });
+  const elements=root.nodeType===Node.ELEMENT_NODE?[root,...root.querySelectorAll('*')]:[];
+  elements.forEach(element=>{
+    ['placeholder','aria-label','title','alt'].forEach(attribute=>{
+      if(!element.hasAttribute(attribute))return;
+      const current=element.getAttribute(attribute);
+      const branded=uaeiBrandText(current);
+      if(branded!==current)element.setAttribute(attribute,branded);
+    });
+  });
+  document.title=UAEI_MODE==='abu-dhabi'?'ADPI — Abu Dhabi Property Intelligence':'DPI — Dubai Property Intelligence';
+  if(!document.querySelector('.uaei-back')){
+    const button=document.createElement('button');
+    button.className='uaei-back';
+    button.innerHTML='‹ <b>Back to UAEI</b>';
+    button.onclick=()=>location.href='../../';
+    const actions=document.querySelector('.portal-head-actions');
+    actions?actions.prepend(button):document.body.appendChild(button);
+  }
+}
+let baseRender=render;
+render=function(){baseRender();uaeiBrand(document.getElementById('app'))};
+const brandObserver=new MutationObserver(mutations=>{
+  mutations.forEach(mutation=>{
+    if(mutation.type==='characterData'&&mutation.target.parentElement)uaeiBrand(mutation.target.parentElement);
+    mutation.addedNodes.forEach(added=>{
+      if(added.nodeType===Node.ELEMENT_NODE)uaeiBrand(added);
+      if(added.nodeType===Node.TEXT_NODE&&added.parentElement)uaeiBrand(added.parentElement);
+    });
+  });
+});
+brandObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+let style=document.createElement('style');
+style.textContent=`.uaei-back{position:static!important;z-index:auto;border:1px solid #d8b45d;background:#092942;color:#fff;border-radius:9px;padding:10px 13px;box-shadow:none;font:700 13px Segoe UI;cursor:pointer;white-space:nowrap}.uaei-back b{color:#e8c36c}${UAEI_MODE==='abu-dhabi'?`.replica-hero{background-image:linear-gradient(90deg,#fff 0%,#ffffffec 34%,#fff0 66%),url('assets/adpi-skyline-photo.jpg')!important}.booking-header{background-image:linear-gradient(90deg,#fff 0%,#ffffffd8 44%,#fff0),url('assets/adpi-skyline-photo.jpg')!important}.replica-services>div>button:nth-child(1){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-1.jpg')!important}.replica-services>div>button:nth-child(2){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-2.jpg')!important}.replica-services>div>button:nth-child(3){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-3.jpg')!important}.replica-services>div>button:nth-child(4){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-4.jpg')!important}.replica-services>div>button:nth-child(5){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-5.jpg')!important}.replica-services>div>button:nth-child(6){background-image:linear-gradient(#ffffffe0,#ffffffe0),url('assets/adpi-service-6.jpg')!important}`:''}`;
+document.head.appendChild(style);
+render();
