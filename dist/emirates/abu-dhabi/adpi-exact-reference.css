@@ -1,4 +1,6 @@
-body.adpi-exact-canvas .top,body.adpi-exact-canvas #app .top{display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
+body.adpi-exact-canvas .top,body.adpi-exact-canvas #app .top,html body:has(.adpi-reference-canvas) .top,html body:has(.adpi-reference-canvas) #app .top{display:none!important;height:0!important;min-height:0!important;max-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;visibility:hidden!important}
+html body:has(.adpi-reference-canvas) #app,html body:has(.adpi-reference-canvas) #app>.shell{padding-top:0!important;margin-top:0!important}
+html body:has(.adpi-reference-canvas) #app .workspace{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 body.adpi-exact-canvas #app>.workspace{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 .adpi-reference-canvas{position:relative;width:100%;overflow:hidden;background:#f5efe3}
 .adpi-reference-canvas>img{display:block;width:100%;height:auto;max-width:none;filter:brightness(1.035) contrast(1.035) saturate(1.025)!important;image-rendering:auto}
