@@ -194,7 +194,7 @@ function FinanceReference({selected,go}:{selected:Property|null;go:(s:Screen)=>v
 }
 
 export default function Portal(){
-  const [screen,setScreen] = useState<Screen>(()=>{if(typeof window==="undefined")return "home";return (new URLSearchParams(window.location.search).get("screen") as Screen)||"home"}); const [locale,setLocale]=useState<Locale>(()=>typeof window!=="undefined"&&localStorage.getItem("adpi-locale")==="ar"?"ar":"en");
+  const [screen,setScreen] = useState<Screen>(()=>{if(typeof window==="undefined")return "home";return (new URLSearchParams(window.location.search).get("screen") as Screen)||"home"}); const [locale,setLocale]=useState<Locale>(()=>{if(typeof window==="undefined")return "en";return new URLSearchParams(window.location.search).get("lang")==="ar"||localStorage.getItem("adpi-locale")==="ar"?"ar":"en"});
   const [role,setRole]=useState("Resident Buyer"); const [profile,setProfile]=useState({name:"",email:"",eid:""}); const [consent,setConsent]=useState(false);
   const [mode,setMode]=useState("buy"); const [query,setQuery]=useState(""); const [area,setArea]=useState("All areas"); const [type,setType]=useState("All types");
   const [selected,setSelected]=useState<Property|null>(null); const [compare,setCompare]=useState<Property[]>([]); const [notice,setNotice]=useState("");
