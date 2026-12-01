@@ -16,6 +16,25 @@ function PersonaIcon({type}:{type:"emirati"|"resident"|"visitor"}){
   return <span className={`persona-icon-3d persona-${type}`} aria-hidden="true"/>;
 }
 
+function propertyVideo(p:Property){if(p.id==="ADPI-P004")return `${A}/assets/hudayriyat-garden-villa-preview-v1.mp4`;if(p.id==="ADPI-P005")return `${A}/assets/masdar-green-offices-preview-v1.mp4`;return `${A}/assets/al-raha-beach-residence-preview-v1.mp4`}
+
+function DiscoverReference({query,setQuery,area,setArea,type,setType,list,compare,setCompare,pick}:{query:string;setQuery:(v:string)=>void;area:string;setArea:(v:string)=>void;type:string;setType:(v:string)=>void;list:Property[];compare:Property[];setCompare:(v:Property[])=>void;pick:(p:Property)=>void}){
+ const areas=["All areas",...new Set(properties.map(p=>p.area))], [preview,setPreview]=useState<Property|null>(null);
+ const toggle=(p:Property)=>setCompare(compare.some(x=>x.id===p.id)?compare.filter(x=>x.id!==p.id):[...compare,p]);
+ return <main className="discovery-page"><section className="discovery-filters">
+  <label>Asset type<div className="segmented"><button className={type!=="Office"?"active":""} onClick={()=>setType("All types")}>Residential</button><button className={type==="Office"?"active":""} onClick={()=>setType("Office")}>Commercial</button><button>Land</button></div></label>
+  <label>Location<select value={area} onChange={e=>setArea(e.target.value)}>{areas.map(a=><option key={a} value={a}>{a==="All areas"?"Any Abu Dhabi location":a}</option>)}</select></label>
+  <label>Budget (AED)<div className="dual-select"><select><option>Min price</option><option>AED 1M</option></select><select><option>Max price</option><option>AED 10M</option></select></div></label>
+  <label>Property status<div className="dual-select"><select><option>Off-plan</option><option>Any status</option></select><select><option>Ready</option><option>Any status</option></select></div></label>
+  <label>Payment option<div className="dual-select"><select><option>Cash</option></select><select><option>Finance</option></select></div></label>
+  <label>Overseas eligibility<select><option>Show eligible</option><option>Show all</option></select></label><button className="gold search-properties" onClick={()=>setQuery(query.trim())}>Search Properties →</button>
+ </section><section className="discovery-body"><div className="featured"><header><div><h1>Featured Properties in Abu Dhabi</h1><p>A curated selection of residential, commercial and land opportunities.</p></div><div className="listing-tools"><button>▦</button><button>☷</button><select><option>Sort by: Featured</option><option>Price: Low to high</option></select><label><input type="checkbox"/> Compare ({compare.length})</label></div></header>
+ <div className="reference-property-grid">{list.length?list.map(p=><article className="reference-property" key={p.id}><div className={`reference-photo ${p.imagePosition?"sprite-photo":""}`} style={{backgroundImage:`url(${p.image})`,backgroundPosition:p.imagePosition||"center"}}><label><input type="checkbox" checked={compare.some(x=>x.id===p.id)} onChange={()=>toggle(p)}/> Compare</label><span>Illustrative listing</span></div><div className="reference-info"><h2>{p.name}</h2><h3>{p.beds} Bedroom {p.type}</h3><div className="property-meta"><span>⌂ {p.beds?p.beds*550:1450} sq ft</span><span>▤ {p.beds} Beds</span><span>♨ {Math.max(1,p.beds+1)} Baths</span></div><p>Premium living with verified project information, waterfront access and connected services.</p><small>⌖ {p.area}, Abu Dhabi</small><button onClick={()=>pick(p)}>Request current price</button><div className="card-buttons"><button onClick={()=>pick(p)}>▣ Book Viewing</button><button onClick={()=>setPreview(p)}>▶ Video Tour</button></div></div></article>):<div className="empty">No matching properties. Adjust the filters.</div>}</div></div>
+ <aside className="evidence-panel"><h2>Property &amp; Investment Evidence</h2><p>Key information to review before you proceed.</p>{[["▥","Project record","Developers, project details and status (illustrative)"],["▤","Ownership evidence","Title type and ownership rules for overseas investors"],["◖","Advertising authority","Listing compliance and permitted marketing"],["▦","Estimated fee breakdown","Typical government and service fees (illustrative)"],["●","Overseas investor eligibility check","Check your eligibility based on current rules (illustrative)"]].map(x=><button key={x[1]}><b>{x[0]}</b><span><strong>{x[1]}</strong><small>{x[2]}</small></span><i>›</i></button>)}<div className="evidence-note"><b>✓</b><strong>Eligibility and official evidence checked before commitment.</strong><span>Information is illustrative and not a guarantee.</span></div></aside></section>
+ <section className="ownership-strip"><div><b>Your Journey to Ownership in Abu Dhabi</b><small>A clear and supported process from search to registration.</small></div>{[["1","Select","Find a property that suits your goals"],["2","Verify","Review documents and eligibility"],["3","Finance","Explore payment options"],["4","Agree","Sign agreements with confidence"],["5","Pay","Complete payment as per agreed terms"],["6","Register","Property registration and ownership transfer"]].map(x=><div className="ownership-step" key={x[0]}><b>{x[0]}</b><span><strong>{x[1]}</strong><small>{x[2]}</small></span></div>)}<button className="gold">Speak to an Expert →</button></section>
+ {preview&&<div className="video-modal" onClick={()=>setPreview(null)}><div onClick={e=>e.stopPropagation()}><button className="video-close" onClick={()=>setPreview(null)}>×</button><h2>{preview.name}</h2><video src={propertyVideo(preview)} controls autoPlay muted playsInline/><p>Five-second illustrative property preview.</p></div></div>}</main>
+}
+
 export default function Portal(){
   const [screen,setScreen] = useState<Screen>(()=>{if(typeof window==="undefined")return "home";return (new URLSearchParams(window.location.search).get("screen") as Screen)||"home"}); const [locale,setLocale]=useState<Locale>("en");
   const [role,setRole]=useState("Resident Buyer"); const [profile,setProfile]=useState({name:"",email:"",eid:""}); const [consent,setConsent]=useState(false);
@@ -23,7 +42,6 @@ export default function Portal(){
   const [selected,setSelected]=useState<Property|null>(null); const [compare,setCompare]=useState<Property[]>([]); const [notice,setNotice]=useState("");
   const t=tr[locale]; const go=(s:Screen)=>{const target:Screen=s==="discover"&&screen==="profile"?"hub":s;setScreen(target); history.replaceState(null,"",`${A}/app.html?screen=${target}`); scrollTo({top:0,behavior:"smooth"})};
   useEffect(()=>{ const saved=localStorage.getItem("adpi-profile"); if(saved){try{setProfile(JSON.parse(saved))}catch{}} },[]);
-  useEffect(()=>{if(screen!=="detail"||!selected)return;const el=document.querySelector<HTMLButtonElement>(".video-preview");const open=()=>window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(`${selected.area} Abu Dhabi official overview`)}`,"_blank","noopener,noreferrer");el?.addEventListener("click",open);return()=>el?.removeEventListener("click",open)},[screen,selected]);
   const filtered=useMemo(()=>properties.filter(p=>(area==="All areas"||p.area===area) && (type==="All types"||p.type===type) && `${p.name} ${p.area} ${p.id}`.toLowerCase().includes(query.toLowerCase())),[area,type,query]);
   const pick=(p:Property)=>{setSelected(p);go("detail")};
   const nav=[ [t.home,"home"],[t.services,"hub"],["Invest & JV","discover"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
@@ -36,7 +54,7 @@ export default function Portal(){
     {screen==="access"&&<Access role={role} setRole={setRole} go={go}/>} 
     {screen==="profile"&&<Profile role={role} profile={profile} setProfile={setProfile} consent={consent} setConsent={setConsent} go={go} setNotice={setNotice}/>} 
     {screen==="hub"&&<ServiceHub go={go}/>} 
-    {screen==="discover"&&<Discover mode={mode} setMode={setMode} query={query} setQuery={setQuery} area={area} setArea={setArea} type={type} setType={setType} list={filtered} compare={compare} setCompare={setCompare} pick={pick}/>} 
+    {screen==="discover"&&<DiscoverReference query={query} setQuery={setQuery} area={area} setArea={setArea} type={type} setType={setType} list={filtered} compare={compare} setCompare={setCompare} pick={pick}/>} 
     {screen==="detail"&&<PropertyDetail selected={selected} go={go}/>} 
     {screen==="verify"&&<Verify selected={selected} go={go}/>} 
     {screen==="finance"&&<Finance selected={selected} go={go}/>} 
