@@ -74,6 +74,18 @@ Object.assign(arabicText,{
  "Resident Buyer":"مشتري مقيم","International Investor":"مستثمر دولي","Broker or Partner":"وسيط أو شريك","Property advisor":"مستشار عقاري"
  ,"Eligibility and official evidence checked before commitment.":"تم التحقق من الأهلية والأدلة الرسمية قبل الالتزام.",
  "Information is illustrative and not a guarantee.":"المعلومات توضيحية ولا تمثل ضماناً.","sq ft":"قدم مربع"
+ ,"Choose a secure sign-in route suited to your residency status.":"اختر مسار تسجيل دخول آمن يناسب حالة إقامتك.",
+ "Review what information is used before continuing.":"راجع المعلومات التي سيتم استخدامها قبل المتابعة.",
+ "Keep verified details ready for your next property service.":"احتفظ ببياناتك الموثقة جاهزة لخدمتك العقارية التالية.",
+ "Filter services":"تصفية الخدمات","Back to services":"العودة إلى الخدمات","Invest & JV":"الاستثمار والمشاريع المشتركة",
+ "Proposed connections — subject to approval.":"روابط مقترحة — خاضعة للموافقة.","Not an official government website.":"هذا ليس موقعاً حكومياً رسمياً.",
+ "Compare options, understand requirements":"قارن الخيارات وافهم المتطلبات","and connect with participating lenders.":"وتواصل مع جهات التمويل المشاركة.",
+ "Project Finance":"تمويل المشاريع","Resident buyer":"مشتري مقيم","Investor":"مستثمر","Overseas Investor":"مستثمر دولي","15 years":"15 سنة","25 years":"25 سنة",
+ "Prepare the following (typical requirements):":"جهّز المستندات التالية (متطلبات معتادة):","No live integration. This is an assistance process with your consent.":"لا يوجد تكامل مباشر. هذه عملية مساعدة تتم بموافقتك.",
+ "The following options are examples from participating lenders in Abu Dhabi. Rates, fees and terms are illustrative only and may vary based on your profile, property and lender assessment. No paid ranking.":"الخيارات التالية أمثلة من جهات تمويل مشاركة في أبوظبي. الأسعار والرسوم والشروط توضيحية وقد تختلف حسب ملفك والعقار وتقييم جهة التمويل. لا يوجد ترتيب مدفوع.",
+ "Conventional / Islamic":"تقليدي / إسلامي","Disclosed before acceptance":"يُفصح عنها قبل القبول","Residential purchase":"شراء عقار سكني","Residential & off-plan":"سكني وعلى المخطط","Residential and investment":"سكني واستثماري",
+ "Competitive terms":"شروط تنافسية","Flexible tenor options":"خيارات مدة تمويل مرنة","Islamic and conventional options":"خيارات إسلامية وتقليدية","Dedicated relationship manager":"مدير علاقات مخصص","Priority support for UAE residents":"دعم ذو أولوية للمقيمين في الإمارات","Tailored solutions":"حلول مخصصة",
+ "Join ADPI as a participating lender and connect with qualified buyers and investors in Abu Dhabi.":"انضم إلى ADPI كجهة تمويل مشاركة وتواصل مع مشترين ومستثمرين مؤهلين في أبوظبي."
 });
 
 function translateArabic(value:string){
@@ -82,6 +94,11 @@ function translateArabic(value:string){
  if(direct)return direct;
  if(/Ask a question/i.test(clean))return "اطرح سؤالاً — مثلاً: كيف أشتري عقاراً في أبوظبي؟";
  if(/Search properties, services, areas/i.test(clean))return "ابحث عن عقارات أو خدمات أو مناطق أو اطرح سؤالاً…";
+ let phrase=clean;
+ for(const [english,arabic] of Object.entries(arabicText).sort((a,b)=>b[0].length-a[0].length)){
+   if(english.length>2&&phrase.includes(english))phrase=phrase.replaceAll(english,arabic);
+ }
+ if(phrase!==clean)return phrase;
  if(/Video Tour/i.test(clean))return clean.replace("Video Tour","جولة فيديو");
  if(/Book Viewing/i.test(clean))return clean.replace("Book Viewing","حجز معاينة");
  if(/^\d+ Bedroom /.test(clean))return clean.replace("Bedroom Apartment","غرفة نوم · شقة").replace("Bedroom Villa","غرفة نوم · فيلا").replace("Bedroom Office","غرفة نوم · مكتب");
