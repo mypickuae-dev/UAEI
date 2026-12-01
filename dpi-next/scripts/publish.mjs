@@ -1,0 +1,10 @@
+import { cp, mkdir, rm } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const here=dirname(fileURLToPath(import.meta.url));
+const source=resolve(here,"../out");
+const target=resolve(here,"../../dist/emirates/dubai");
+await mkdir(target,{recursive:true});
+await rm(resolve(target,"_next"),{recursive:true,force:true});
+await cp(source,target,{recursive:true});
+console.log(`Published DPI static export to ${target}`);
