@@ -86,6 +86,10 @@ Object.assign(arabicText,{
  "Conventional / Islamic":"تقليدي / إسلامي","Disclosed before acceptance":"يُفصح عنها قبل القبول","Residential purchase":"شراء عقار سكني","Residential & off-plan":"سكني وعلى المخطط","Residential and investment":"سكني واستثماري",
  "Competitive terms":"شروط تنافسية","Flexible tenor options":"خيارات مدة تمويل مرنة","Islamic and conventional options":"خيارات إسلامية وتقليدية","Dedicated relationship manager":"مدير علاقات مخصص","Priority support for UAE residents":"دعم ذو أولوية للمقيمين في الإمارات","Tailored solutions":"حلول مخصصة",
  "Join ADPI as a participating lender and connect with qualified buyers and investors in Abu Dhabi.":"انضم إلى ADPI كجهة تمويل مشاركة وتواصل مع مشترين ومستثمرين مؤهلين في أبوظبي."
+ ,"your selected property":"العقار الذي اخترته","the selected property":"العقار المحدد",
+ "We help you request a credit bureau report (Al Etihad Credit Bureau) to share with participating lenders. This allows lenders to assess your profile.":"نساعدك في طلب تقرير ائتماني من شركة الاتحاد للمعلومات الائتمانية لمشاركته مع جهات التمويل المشاركة، مما يتيح لها تقييم ملفك.",
+ "I give permission to obtain my credit bureau report for the purpose of comparing finance options with participating lenders.":"أمنح الإذن بالحصول على تقريري الائتماني لغرض مقارنة خيارات التمويل مع جهات التمويل المشاركة.",
+ "Complete your journey for":"أكمل رحلتك للعقار","Please arrange a verified viewing and finance-readiness review for":"يرجى ترتيب معاينة موثقة ومراجعة الجاهزية التمويلية للعقار"
 });
 
 function translateArabic(value:string){
@@ -94,6 +98,8 @@ function translateArabic(value:string){
  if(direct)return direct;
  if(/Ask a question/i.test(clean))return "اطرح سؤالاً — مثلاً: كيف أشتري عقاراً في أبوظبي؟";
  if(/Search properties, services, areas/i.test(clean))return "ابحث عن عقارات أو خدمات أو مناطق أو اطرح سؤالاً…";
+ if(/^Complete your journey for /i.test(clean))return `أكمل رحلتك للعقار ${translateArabic(clean.replace(/^Complete your journey for /i,""))}`;
+ if(/^Please arrange a verified viewing and finance-readiness review for /i.test(clean))return `يرجى ترتيب معاينة موثقة ومراجعة الجاهزية التمويلية للعقار ${translateArabic(clean.replace(/^Please arrange a verified viewing and finance-readiness review for /i,"").replace(/\.$/,""))}.`;
  let phrase=clean;
  for(const [english,arabic] of Object.entries(arabicText).sort((a,b)=>b[0].length-a[0].length)){
    if(english.length>2&&phrase.includes(english))phrase=phrase.replaceAll(english,arabic);
@@ -113,6 +119,7 @@ function applyLocale(locale:Locale){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node:Node|null;
  while(node=walker.nextNode()){const current=node.nodeValue||"";if(!originalText.has(node))originalText.set(node,current);const source=originalText.get(node)||current;const clean=source.trim();if(!clean)continue;const translated=locale==="ar"?translateArabic(clean):clean;const next=source.replace(clean,translated);if(current!==next)node.nodeValue=next}
  root.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>("input[placeholder],textarea[placeholder]").forEach(el=>{const key="originalPlaceholder";if(!el.dataset[key])el.dataset[key]=el.placeholder;el.placeholder=locale==="ar"?translateArabic(el.dataset[key]!):el.dataset[key]!});
+ root.querySelectorAll<HTMLTextAreaElement>("textarea").forEach(el=>{const key="originalValue";if(!el.dataset[key])el.dataset[key]=el.value;const source=el.dataset[key]!;const arabic=translateArabic(source);if(el.value===source||el.value===arabic)el.value=locale==="ar"?arabic:source});
 }
 
 function GoldIcon({children}:{children:React.ReactNode}) { return <span className="gold-icon">{children}</span> }
