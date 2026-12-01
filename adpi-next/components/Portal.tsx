@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { properties, services, type Property } from "./data";
 
-type Screen = "home"|"access"|"profile"|"discover"|"verify"|"finance"|"journey"|"applications"|"support"|"receipt";
+type Screen = "home"|"access"|"profile"|"hub"|"discover"|"detail"|"verify"|"finance"|"journey"|"applications"|"support"|"receipt";
 type Locale = "en"|"ar";
 const A = "/emirates/abu-dhabi";
 const tr = {
@@ -21,11 +21,11 @@ export default function Portal(){
   const [role,setRole]=useState("Resident Buyer"); const [profile,setProfile]=useState({name:"",email:"",eid:""}); const [consent,setConsent]=useState(false);
   const [mode,setMode]=useState("buy"); const [query,setQuery]=useState(""); const [area,setArea]=useState("All areas"); const [type,setType]=useState("All types");
   const [selected,setSelected]=useState<Property|null>(null); const [compare,setCompare]=useState<Property[]>([]); const [notice,setNotice]=useState("");
-  const t=tr[locale]; const go=(s:Screen)=>{setScreen(s); history.replaceState(null,"",`${A}/app.html?screen=${s}`); scrollTo({top:0,behavior:"smooth"})};
+  const t=tr[locale]; const go=(s:Screen)=>{const target:Screen=s==="discover"&&screen==="profile"?"hub":s;setScreen(target); history.replaceState(null,"",`${A}/app.html?screen=${target}`); scrollTo({top:0,behavior:"smooth"})};
   useEffect(()=>{ const saved=localStorage.getItem("adpi-profile"); if(saved){try{setProfile(JSON.parse(saved))}catch{}} },[]);
-  const filtered=useMemo(()=>properties.filter(p=>p.mode===mode && (area==="All areas"||p.area===area) && (type==="All types"||p.type===type) && `${p.name} ${p.area} ${p.id}`.toLowerCase().includes(query.toLowerCase())),[mode,area,type,query]);
-  const pick=(p:Property)=>{setSelected(p);go("verify")};
-  const nav=[ [t.home,"home"],[t.services,"discover"],["Invest & JV","journey"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
+  const filtered=useMemo(()=>properties.filter(p=>(area==="All areas"||p.area===area) && (type==="All types"||p.type===type) && `${p.name} ${p.area} ${p.id}`.toLowerCase().includes(query.toLowerCase())),[area,type,query]);
+  const pick=(p:Property)=>{setSelected(p);go("detail")};
+  const nav=[ [t.home,"home"],[t.services,"hub"],["Invest & JV","discover"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
   return <div dir={locale==="ar"?"rtl":"ltr"} className="portal">
     <header className="site-header"><button className="brand" onClick={()=>go("home")} aria-label="ADPI home"><img src={`${A}/assets/adpi-logo-reference-v1.png`} alt="ADPI Abu Dhabi Property Intelligence"/></button>
       <nav>{nav.map(([label,s])=><button key={s} className={screen===s?"active":""} onClick={()=>go(s)}>{label}</button>)}</nav>
@@ -34,7 +34,9 @@ export default function Portal(){
     {screen==="home"&&<Home t={t} go={go} setQuery={setQuery}/>} 
     {screen==="access"&&<Access role={role} setRole={setRole} go={go}/>} 
     {screen==="profile"&&<Profile role={role} profile={profile} setProfile={setProfile} consent={consent} setConsent={setConsent} go={go} setNotice={setNotice}/>} 
+    {screen==="hub"&&<ServiceHub go={go}/>} 
     {screen==="discover"&&<Discover mode={mode} setMode={setMode} query={query} setQuery={setQuery} area={area} setArea={setArea} type={type} setType={setType} list={filtered} compare={compare} setCompare={setCompare} pick={pick}/>} 
+    {screen==="detail"&&<PropertyDetail selected={selected} go={go}/>} 
     {screen==="verify"&&<Verify selected={selected} go={go}/>} 
     {screen==="finance"&&<Finance selected={selected} go={go}/>} 
     {screen==="journey"&&<Journey selected={selected} go={go}/>} 
@@ -90,3 +92,7 @@ function Receipt({selected,go}:{selected:Property|null;go:(s:Screen)=>void}){ re
 function Applications({selected,go}:{selected:Property|null;go:(s:Screen)=>void}){ return <PageHero kicker="PERSONAL WORKSPACE" title="My Applications" text="Track requests, evidence and next steps without losing context."><table><thead><tr><th>Reference</th><th>Service</th><th>Property</th><th>Status</th><th></th></tr></thead><tbody><tr><td>ADPI-DEMO-24031</td><td>Property purchase</td><td>{selected?.name||"Saadiyat Cultural Residence"}</td><td><span className="status">Documents under review</span></td><td><button onClick={()=>go("receipt")}>View</button></td></tr><tr><td>ADPI-DEMO-24018</td><td>Handover</td><td>Yas Waterfront Home</td><td><span className="status">Ready</span></td><td><button>View</button></td></tr></tbody></table></PageHero> }
 function Support(){ const [messages,setMessages]=useState(["Welcome to ADPI. Ask about buying, verification, finance or handover."]);const [q,setQ]=useState(""); return <PageHero kicker="AI + HUMAN ACCOUNTABILITY" title="Ask ADPI" text="Grounded guidance with a clear path to a human specialist."><div className="support"><div className="advisor"><img src={`${A}/assets/dpi-ai-advisor-v1.png`} alt="Property advisor"/></div><div className="chat">{messages.map((m,i)=><p key={i}>{m}</p>)}<form onSubmit={e=>{e.preventDefault();if(q){setMessages([...messages,q,"Demo guidance: compare verified evidence, confirm your identity and retain the property before submitting a request."]);setQ("")}}}><input value={q} onChange={e=>setQ(e.target.value)} placeholder="How can ADPI help?"/><button className="gold">Send</button></form><button>Escalate to a human property specialist</button></div></div></PageHero> }
 function PageHero({kicker,title,text,children}:{kicker:string;title:string;text:string;children:React.ReactNode}){return <main className="inner"><section className="inner-hero"><p>{kicker}</p><h1>{title}</h1><span>{text}</span></section><section className="content">{children}</section></main>}
+
+function ServiceHub({go}:{go:(s:Screen)=>void}){ const [scope,setScope]=useState("All services"); return <PageHero kicker="ONE IDENTITY · EVERY PROPERTY JOURNEY" title="Your connected property services" text="Choose a service once. ADPI keeps your identity, consent and evidence connected."><div className="hub-layout"><aside className="hub-filter"><button onClick={()=>go("home")}>‹ Back to services</button><h3>Filter services</h3>{["All services","Buy & sell","Rent","Invest & JV","Finance","Registration & records","Support"].map(x=><button className={scope===x?"active":""} onClick={()=>setScope(x)} key={x}>{x}</button>)}</aside><section className="hub-services">{services.map((s,i)=><button key={s[1]} onClick={()=>go(i===15?"support":i===6||i===12?"finance":"discover")}><span className={`service-art art-${i}`}/><b>{s[1]}</b><small>{s[2]}</small></button>)}</section></div></PageHero> }
+
+function PropertyDetail({selected,go}:{selected:Property|null;go:(s:Screen)=>void}){ if(!selected)return <PageHero kicker="PROPERTY DETAIL" title="Select a property to continue" text="Browse the market and retain a property first."><button onClick={()=>go("discover")} className="gold">Browse properties</button></PageHero>; return <PageHero kicker="INVEST FROM ANYWHERE · DECIDE WITH CLARITY" title={selected.name} text={`${selected.area} · ${selected.type} · ${selected.beds} bedrooms`}><div className="detail-layout"><section className="detail-media"><div className={`detail-photo ${selected.imagePosition?"sprite-photo":""}`} style={{backgroundImage:`url(${selected.image})`,backgroundPosition:selected.imagePosition||"center"}}/><button className="video-preview" type="button"><span>▶</span><b>Watch property overview</b><small>Illustrative video presentation</small></button></section><section className="detail-facts"><span>VERIFIED SAMPLE</span><h2>{selected.price}</h2><dl><div><dt>Illustrative yield</dt><dd>{selected.yield}</dd></div><div><dt>Property reference</dt><dd>{selected.id}</dd></div><div><dt>Location</dt><dd>{selected.area}</dd></div><div><dt>Property type</dt><dd>{selected.type}</dd></div></dl><button onClick={()=>go("verify")} className="gold">Verify this property</button><button onClick={()=>go("discover")}>Back to properties</button></section></div></PageHero> }
