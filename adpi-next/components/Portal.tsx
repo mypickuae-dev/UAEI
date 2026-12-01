@@ -23,6 +23,7 @@ export default function Portal(){
   const [selected,setSelected]=useState<Property|null>(null); const [compare,setCompare]=useState<Property[]>([]); const [notice,setNotice]=useState("");
   const t=tr[locale]; const go=(s:Screen)=>{const target:Screen=s==="discover"&&screen==="profile"?"hub":s;setScreen(target); history.replaceState(null,"",`${A}/app.html?screen=${target}`); scrollTo({top:0,behavior:"smooth"})};
   useEffect(()=>{ const saved=localStorage.getItem("adpi-profile"); if(saved){try{setProfile(JSON.parse(saved))}catch{}} },[]);
+  useEffect(()=>{if(screen!=="detail"||!selected)return;const el=document.querySelector<HTMLButtonElement>(".video-preview");const open=()=>window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(`${selected.area} Abu Dhabi official overview`)}`,"_blank","noopener,noreferrer");el?.addEventListener("click",open);return()=>el?.removeEventListener("click",open)},[screen,selected]);
   const filtered=useMemo(()=>properties.filter(p=>(area==="All areas"||p.area===area) && (type==="All types"||p.type===type) && `${p.name} ${p.area} ${p.id}`.toLowerCase().includes(query.toLowerCase())),[area,type,query]);
   const pick=(p:Property)=>{setSelected(p);go("detail")};
   const nav=[ [t.home,"home"],[t.services,"hub"],["Invest & JV","discover"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
