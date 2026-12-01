@@ -2,8 +2,11 @@ services:
   - type: web
     name: uae-intelligence
     runtime: static
-    buildCommand: echo "UAEI static portal ready"
+    buildCommand: cd adpi-next && npm ci && npm run build
     staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
     headers:
       - path: /*
         name: X-Content-Type-Options
