@@ -220,7 +220,7 @@ export default function Portal(){
   const pick=(p:Property)=>{setSelected(p);go("detail")};
   const nav=[ [t.home,"home"],[t.services,"hub"],["Invest & JV","discover"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
   return <div dir={locale==="ar"?"rtl":"ltr"} className="portal">
-    <header className="site-header"><button className="brand dpi-brand" onClick={()=>go("home")} aria-label="DPI home"><span>DPI</span><b>Dubai Property Intelligence<small>DATA TODAY. A BRIGHTER TOMORROW.</small></b></button>
+    <header className="site-header"><button className="brand dpi-brand" onClick={()=>go("home")} aria-label="DPI home"><span><i>D</i>PI</span><b>Dubai Property Intelligence<small>DATA TODAY. A BRIGHTER TOMORROW.</small></b></button>
       <nav>{nav.map(([label,s])=><button key={s} className={screen===s?"active":""} onClick={()=>go(s)}>{label}</button>)}</nav>
       <div className="header-actions"><a href="/" className="back">‹ {t.back}</a><button onClick={()=>setLocale(locale==="en"?"ar":"en")}>{locale==="en"?"EN  |  العربية":"English  |  العربية"}</button><button onClick={()=>go("access")}>{t.login}</button><button className="gold" onClick={()=>go("access")}>{t.register}</button></div>
     </header>
