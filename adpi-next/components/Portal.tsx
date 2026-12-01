@@ -37,6 +37,30 @@ function DiscoverReference({query,setQuery,area,setArea,type,setType,list,compar
 
 function PropertyDetailReference({selected,go}:{selected:Property|null;go:(s:Screen)=>void}){
  const [tab,setTab]=useState("Overview"),[participation,setParticipation]=useState("unit"),[amount,setAmount]=useState("");
+ useEffect(()=>{
+  const cleanups:Array<()=>void>=[];
+  const bind=(el:Element|null,fn:()=>void)=>{if(!el)return;const handler=()=>fn();el.addEventListener("click",handler);cleanups.push(()=>el.removeEventListener("click",handler))};
+  const side=[...document.querySelectorAll(".investment-nav>button:not(:first-child)")];
+  const activate=(index:number)=>{side.forEach((b,i)=>b.classList.toggle("active",i===index))};
+  bind(side[0],()=>{activate(0);document.querySelector(".project-card")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  bind(side[1],()=>go("discover"));
+  bind(side[2],()=>{activate(2);setParticipation("project");document.querySelector(".participation-panel")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  bind(side[3],()=>{activate(3);document.querySelector(".participation-flows")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  bind(side[4],()=>{activate(4);setParticipation("unit");document.querySelector(".participation-flows")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  bind(side[5],()=>{activate(5);setParticipation("project");document.querySelector(".participation-flows")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  bind(side[6],()=>{activate(6);setTab("Key Documents");document.querySelector(".project-tabs")?.scrollIntoView({behavior:"smooth",block:"center"})});
+  const modes=[...document.querySelectorAll(".project-mode>button")];
+  bind(modes[0],()=>{modes.forEach((b,i)=>b.classList.toggle("active",i===0));setParticipation("unit")});
+  bind(modes[1],()=>{modes.forEach((b,i)=>b.classList.toggle("active",i===1));setParticipation("project")});
+  document.querySelectorAll(".project-detail-hero aside button").forEach(b=>bind(b,()=>go("support")));
+  bind(document.querySelector(".guidance-box button"),()=>go("journey"));
+  const thumbs=[...document.querySelectorAll<HTMLElement>(".project-thumbs button:not(:first-child):not(:last-child)")];
+  thumbs.forEach((thumb,i)=>bind(thumb,()=>{thumbs.forEach((x,n)=>x.classList.toggle("active",n===i));const photo=document.querySelector<HTMLElement>(".project-main-photo");if(photo)photo.style.backgroundPosition=["0% 50%","35% 50%","65% 50%","100% 50%"][i]}));
+  let thumbIndex=0;const showThumb=(next:number)=>{thumbIndex=(next+thumbs.length)%thumbs.length;(thumbs[thumbIndex] as HTMLElement)?.click()};
+  bind(document.querySelector(".project-thumbs button:first-child"),()=>showThumb(thumbIndex-1));
+  bind(document.querySelector(".project-thumbs button:last-child"),()=>showThumb(thumbIndex+1));
+  return()=>cleanups.forEach(x=>x());
+ },[go]);
  if(!selected)return <PageHero kicker="PROPERTY DETAIL" title="Select a property to continue" text="Browse the market and retain a property first."><button onClick={()=>go("discover")} className="gold">Browse properties</button></PageHero>;
  const facts=[["⌖","Prime Location"],["≋","Waterfront Living"],["▥","Mixed Unit Types"],["▟","Strong Long-Term Fundamentals"]];
  return <main className="project-detail-page">
@@ -85,7 +109,7 @@ export default function Portal(){
     {screen==="profile"&&<Profile role={role} profile={profile} setProfile={setProfile} consent={consent} setConsent={setConsent} go={go} setNotice={setNotice}/>} 
     {screen==="hub"&&<ServiceHub go={go}/>} 
     {screen==="discover"&&<DiscoverReference query={query} setQuery={setQuery} area={area} setArea={setArea} type={type} setType={setType} list={filtered} compare={compare} setCompare={setCompare} pick={pick}/>} 
-    {screen==="detail"&&<PropertyDetailReference selected={selected} go={go}/>} 
+    {screen==="detail"&&<PropertyDetailReference selected={selected||properties[0]} go={go}/>} 
     {screen==="verify"&&<Verify selected={selected} go={go}/>} 
     {screen==="finance"&&<FinanceReference selected={selected} go={go}/>} 
     {screen==="journey"&&<Journey selected={selected} go={go}/>} 
