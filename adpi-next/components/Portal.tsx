@@ -13,8 +13,8 @@ const tr = {
 
 function GoldIcon({children}:{children:React.ReactNode}) { return <span className="gold-icon">{children}</span> }
 function PersonaIcon({type}:{type:"emirati"|"resident"|"visitor"}){
-  if(type==="emirati") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 24c4-4 6-10 7-15h12c1 5 3 11 7 15l7 12-10-6v15L32 54 22 45V30l-10 6 7-12Z"/><path className="persona-gold" d="M27 18h10v15c0 4-2 7-5 7s-5-3-5-7V18Z"/><path d="M26 17h12M28 27h8"/></svg>;
-  if(type==="resident") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="9"/><path d="M16 55v-7c0-10 6-17 16-17s16 7 16 17v7H16Z"/></svg>;
+  if(type==="emirati") return <svg className="persona-icon persona-emirati" viewBox="0 0 64 64" aria-hidden="true"><circle className="persona-medallion" cx="32" cy="32" r="29"/><path d="M19 25c4-4 6-10 7-16h12c1 6 3 12 7 16l7 12-10-6v14L32 55 22 45V31l-10 6 7-12Z"/><path d="M27 18h10v15c0 4-2 7-5 7s-5-3-5-7V18Z"/><path d="M26 17h12M28 27h8"/></svg>;
+  if(type==="resident") return <svg className="persona-icon persona-resident" viewBox="0 0 64 64" aria-hidden="true"><path className="persona-gold-fill" d="M6 55h52V42H48V22l-8-8v28h-5V7l-7 7v28h-5V25l-8 7v10H6v13Z"/><path d="M6 55h52M15 42V32l8-7v17M28 42V14l7-7v35M40 42V14l8 8v20"/></svg>;
   return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c7 6 11 14 11 22s-4 16-11 22M32 10c-7 6-11 14-11 22s4 16 11 22M32 10v44"/></svg>;
 }
 
@@ -56,9 +56,9 @@ function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:st
         <p className="pdf-arabic">نقرة واحدة. رحلة واحدة. رؤية واحدة.</p>
         <p className="pdf-subtitle">{t.sub}</p>
         <form className="pdf-search" onSubmit={e=>{e.preventDefault();setQuery(q);go("discover")}}>
-          <span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.search}/><i>◉</i><button>{t.all}⌄</button>
+          <span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.search}/><i>◉</i><button className="select-like">{t.all}</button>
         </form>
-        <div className="pdf-quick"><div className="filter-group location-group"><span>⌖</span><button className="active">Abu Dhabi City</button><button>Al Ain</button><button>Al Dhafra</button></div><div className="filter-group audience-group"><span>♟</span><button className="active">{t.personal}</button><button>{t.business}</button></div><div className="filter-group service-group"><span>▦</span><button>{t.all}</button><b>⌄</b></div></div>
+        <div className="pdf-quick"><div className="filter-group location-group"><span>⌖</span><button className="active">Abu Dhabi City</button><button>Al Ain</button><button>Al Dhafra</button></div><div className="filter-group audience-group"><span>♟</span><button className="active">{t.personal}</button><button>{t.business}</button></div><div className="filter-group service-group"><span>▦</span><button className="select-like">{t.all}</button></div></div>
       </div>
       <p className="pdf-promise">Properties.<br/>People.<br/>Possibilities.<br/><b>A brighter Abu Dhabi.</b></p>
       <div className="pdf-dashboard">
