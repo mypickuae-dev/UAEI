@@ -9,6 +9,15 @@ services:
         value: 24.22.3
     headers:
       - path: /*
+        name: Cache-Control
+        value: no-store, no-cache, must-revalidate, max-age=0
+      - path: /*
+        name: Pragma
+        value: no-cache
+      - path: /*
+        name: Expires
+        value: "0"
+      - path: /*
         name: X-Content-Type-Options
         value: nosniff
       - path: /*
