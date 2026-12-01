@@ -24,9 +24,9 @@ export default function Portal(){
   const pick=(p:Property)=>{setSelected(p);go("verify")};
   const nav=[ [t.home,"home"],[t.services,"discover"],["Invest & JV","journey"],[t.finance,"finance"],[t.support,"support"] ] as [string,Screen][];
   return <div dir={locale==="ar"?"rtl":"ltr"} className="portal">
-    <header className="site-header"><button className="brand" onClick={()=>go("home")}><span>ADPI</span><b>Abu Dhabi Property Intelligence<small>DATA TODAY. A BRIGHTER TOMORROW.</small></b></button>
+    <header className="site-header"><button className="brand" onClick={()=>go("home")} aria-label="ADPI home"><img src={`${A}/assets/adpi-logo-reference-v1.png`} alt="ADPI Abu Dhabi Property Intelligence"/></button>
       <nav>{nav.map(([label,s])=><button key={s} className={screen===s?"active":""} onClick={()=>go(s)}>{label}</button>)}</nav>
-      <div className="header-actions"><a href="/" className="back">‹ {t.back}</a><button onClick={()=>setLocale(locale==="en"?"ar":"en")}>{locale==="en"?"العربية":"EN"}</button><button onClick={()=>go("access")}>{t.login}</button><button className="gold" onClick={()=>go("access")}>{t.register}</button></div>
+      <div className="header-actions"><a href="/" className="back">‹ {t.back}</a><button onClick={()=>setLocale(locale==="en"?"ar":"en")}>{locale==="en"?"EN  |  العربية":"English  |  العربية"}</button><button onClick={()=>go("access")}>{t.login}</button><button className="gold" onClick={()=>go("access")}>{t.register}</button></div>
     </header>
     {screen==="home"&&<Home t={t} go={go} setQuery={setQuery}/>} 
     {screen==="access"&&<Access role={role} setRole={setRole} go={go}/>} 
@@ -57,7 +57,7 @@ function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:st
       </div>
       <p className="pdf-promise">Properties.<br/>People.<br/>Possibilities.<br/><b>A brighter Abu Dhabi.</b></p>
       <div className="pdf-dashboard">
-        <section className="pdf-services">{services.map((s,i)=><button key={s[1]} onClick={()=>go(i<4?"discover":i<8?"finance":i===15?"support":"journey")}><GoldIcon>{s[0]}</GoldIcon><b>{s[1]}</b><span>›</span></button>)}</section>
+        <section className="pdf-services">{services.map((s,i)=><button key={s[1]} onClick={()=>go(i<4?"discover":i<8?"finance":i===15?"support":"journey")}><span className={`service-art art-${i}`} aria-hidden="true"/><b>{s[1]}</b><span>›</span></button>)}</section>
         <section className="pdf-persona"><h2>I am a…</h2><div className="pdf-persona-row"><button onClick={()=>go("access")}><GoldIcon>♙</GoldIcon><b>Emirati Citizen</b><small>Access tailored services and information</small></button><button onClick={()=>go("access")}><GoldIcon>▥</GoldIcon><b>UAE Resident</b><small>Manage your property journey</small></button><button onClick={()=>go("access")}><GoldIcon>◎</GoldIcon><b>Overseas Investor / Visitor</b><small>Explore Abu Dhabi opportunities</small></button></div><h3>A simpler property journey</h3><ul><li>▤ Fewer repeated forms</li><li>● Clear fees before payment</li><li>◇ Evidence you can review</li><li>↗ Track every step</li></ul><div className="pdf-cta"><button className="gold" onClick={()=>go("access")}>{t.create}</button><button onClick={()=>go("discover")}>{t.guest}</button></div></section>
       </div>
     </section>

@@ -98,3 +98,21 @@
 .pdf-connect{min-height:70px;padding:12px 3vw;display:flex;align-items:center;gap:34px;border-top:1px solid #ddd;background:#fff}.pdf-connect span{font-weight:800}.pdf-connect small{margin-left:auto}
 .pdf-ask{min-height:82px;padding:13px 3vw;display:flex;align-items:center;gap:24px;background:#0b2235;color:#fff}.pdf-ask b{min-width:150px;color:#f1cd70;font:700 22px Playfair,Georgia,serif}.pdf-ask input{height:47px;min-width:0;flex:1;padding:0 15px;border:0;border-radius:8px}.pdf-ask button{height:47px;padding:0 25px;border:1px solid #c99a32;border-radius:8px;background:transparent;color:#fff;font-weight:700}.pdf-ask button:first-of-type{background:linear-gradient(135deg,#e8c66d,#b77914);color:#14283a}
 @media(max-width:1450px){.pdf-dashboard{width:82vw}.pdf-promise{width:15vw;font-size:20px}.pdf-intro h1{font-size:48px}.pdf-services button{min-height:84px}.pdf-persona-row button{min-height:138px}}
+
+/* Pixel-direction pass from the supplied PDF reference. */
+.site-header{height:86px;padding:0 28px;background:#fffdf8;border-bottom:1px solid #d8b75f;box-shadow:none}
+.brand{min-width:390px;width:clamp(330px,25vw,470px);height:76px;padding:0;border:0;background:transparent;overflow:hidden}
+.brand img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.site-header nav{justify-content:flex-start;gap:8px}.site-header nav button{font-size:16px;font-weight:600;padding-inline:17px}
+.header-actions .back{display:none}.header-actions button{font-size:15px;border-color:#c9d4dc;border-radius:8px;padding:12px 18px}.header-actions .gold{padding-inline:24px}
+.pdf-hero{min-height:650px;background-image:linear-gradient(180deg,rgba(255,248,232,.04),rgba(255,248,232,.03)),url('/emirates/abu-dhabi/assets/adpi-reference-background-v3.png');background-position:center;background-size:cover}
+.pdf-intro h1{font-size:clamp(43px,3.15vw,59px);font-weight:700;letter-spacing:-.025em}
+.pdf-dashboard{width:min(1320px,78vw)}
+.pdf-services,.pdf-persona{background:rgba(255,252,246,.91);border-color:rgba(201,154,50,.38);box-shadow:0 16px 34px -25px rgba(37,28,13,.55);backdrop-filter:blur(7px)}
+.pdf-services button{padding:4px 7px;grid-template-rows:1fr auto;gap:0}.pdf-services button b{font-size:13px}.service-art{display:block;width:66px;height:59px;background-image:url('/emirates/abu-dhabi/assets/adpi-gold-icons-v1.png');background-repeat:no-repeat;background-size:400% 400%;filter:drop-shadow(0 5px 5px rgba(90,57,6,.22))}
+.art-0{background-position:0 0}.art-1{background-position:33.333% 0}.art-2{background-position:66.666% 0}.art-3{background-position:100% 0}.art-4{background-position:0 33.333%}.art-5{background-position:33.333% 33.333%}.art-6{background-position:66.666% 33.333%}.art-7{background-position:100% 33.333%}.art-8{background-position:0 66.666%}.art-9{background-position:33.333% 66.666%}.art-10{background-position:66.666% 66.666%}.art-11{background-position:100% 66.666%}.art-12{background-position:0 100%}.art-13{background-position:33.333% 100%}.art-14{background-position:66.666% 100%}.art-15{background-position:100% 100%}
+.pdf-persona .gold-icon{width:58px;height:58px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#16212d;text-shadow:none;font-size:37px}.pdf-persona-row button:first-child{border:2px solid #c89425}.pdf-persona-row button{background:rgba(255,255,255,.88)}
+.pdf-persona li{position:relative;min-height:44px;padding:7px 7px 7px 42px;display:flex;align-items:center;background:rgba(255,255,255,.72)}.pdf-persona li:before{content:"";position:absolute;left:6px;width:32px;height:32px;background-image:url('/emirates/abu-dhabi/assets/adpi-gold-icons-v1.png');background-size:400% 400%}.pdf-persona li:nth-child(1):before{background-position:33.333% 66.666%}.pdf-persona li:nth-child(2):before{background-position:100% 33.333%}.pdf-persona li:nth-child(3):before{background-position:33.333% 100%}.pdf-persona li:nth-child(4):before{background-position:100% 0}
+.pdf-connect{background:rgba(255,255,255,.97);border-bottom:1px solid #d7c49b}.pdf-ask{background:linear-gradient(90deg,#111f2d,#202a37)}
+@media(max-width:1600px){.brand{min-width:330px;width:330px}.site-header{padding-inline:18px;gap:12px}.site-header nav button{padding-inline:10px;font-size:14px}.header-actions button{padding:10px 12px}.pdf-dashboard{width:80vw}}
+.portal>footer{display:none}
