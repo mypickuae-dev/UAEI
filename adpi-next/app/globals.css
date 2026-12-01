@@ -162,3 +162,6 @@ body,.portal,button,a,input,select,textarea{font-family:Helvetica,Arial,sans-ser
 
 /* Stronger filter labels and clearer reference-style primary navigation */
 .discovery-filters>label{font-weight:800;color:#1b2d3c;letter-spacing:.01em}.site-header nav button{font-family:Arial,Helvetica,sans-serif!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em;padding-inline:19px!important}
+
+/* Video preview is available on discovery cards; avoid repeating it in detail views. */
+.detail-media .video-preview{display:none}
