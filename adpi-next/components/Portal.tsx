@@ -13,7 +13,7 @@ const tr = {
 
 function GoldIcon({children}:{children:React.ReactNode}) { return <span className="gold-icon">{children}</span> }
 function PersonaIcon({type}:{type:"emirati"|"resident"|"visitor"}){
-  if(type==="emirati") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M21 21 25 9h14l4 12 7 12-9-5v18l-9 8-9-8V28l-9 5 7-12Z"/><path d="M25 18h14M27 24c3 2 7 2 10 0M28 34h8"/></svg>;
+  if(type==="emirati") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 24c4-4 6-10 7-15h12c1 5 3 11 7 15l7 12-10-6v15L32 54 22 45V30l-10 6 7-12Z"/><path className="persona-gold" d="M27 18h10v15c0 4-2 7-5 7s-5-3-5-7V18Z"/><path d="M26 17h12M28 27h8"/></svg>;
   if(type==="resident") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="9"/><path d="M16 55v-7c0-10 6-17 16-17s16 7 16 17v7H16Z"/></svg>;
   return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c7 6 11 14 11 22s-4 16-11 22M32 10c-7 6-11 14-11 22s4 16 11 22M32 10v44"/></svg>;
 }
@@ -66,7 +66,12 @@ function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:st
         <section className="pdf-persona"><h2>I am a…</h2><div className="pdf-persona-row"><button onClick={()=>go("access")}><PersonaIcon type="emirati"/><b>Emirati Citizen</b><small>Access tailored services and information</small></button><button onClick={()=>go("access")}><PersonaIcon type="resident"/><b>UAE Resident</b><small>Manage your property journey in Abu Dhabi</small></button><button onClick={()=>go("access")}><PersonaIcon type="visitor"/><b>Overseas Investor / Visitor</b><small>Explore opportunities in Abu Dhabi</small></button></div><h3>A simpler property journey</h3><ul><li>Fewer repeated forms</li><li>Clear fees before payment</li><li>Evidence you can review</li><li>Track every step</li></ul><div className="pdf-cta"><button className="gold" onClick={()=>go("access")}>{t.create}</button><button onClick={()=>go("discover")}>{t.guest}</button></div></section>
       </div>
     </section>
-    <section className="pdf-connect"><img src={`${A}/assets/connect-intro-v1.png`} alt="Connect your existing accounts"/><img src={`${A}/assets/connect-uaepass-v1.png`} alt="UAE PASS"/><img src={`${A}/assets/connect-tamm-v1.png`} alt="TAMM"/><img src={`${A}/assets/connect-dari-v1.png`} alt="DARI ADREC"/></section>
+    <section className="pdf-connect">
+      <div className="connect-entry connect-intro"><span className="connect-logo"><img src={`${A}/assets/connect-intro-v1.png`} alt=""/></span><span><b>Connect your existing accounts <em>(optional)</em></b><small>A simpler, more connected experience for Abu Dhabi property services.</small></span></div>
+      <div className="connect-entry connect-pass"><span className="connect-logo"><img src={`${A}/assets/connect-uaepass-v1.png`} alt=""/></span><span><b>UAE PASS</b><small>Secure sign in with UAE PASS</small></span></div>
+      <div className="connect-entry connect-tamm"><span className="connect-logo"><img src={`${A}/assets/connect-tamm-v1.png`} alt=""/></span><span><b>TAMM</b><small>Access government services</small></span></div>
+      <div className="connect-entry connect-dari"><span className="connect-logo"><img src={`${A}/assets/connect-dari-v1.png`} alt=""/></span><span><b>DARI / ADREC</b><small>Link property related services</small></span><span className="connect-note">Proposed connections — subject to approval.<br/>Not an official government website.</span></div>
+    </section>
     <section className="pdf-ask"><div className="ask-label"><b>✦ {t.ask}</b><small>Instant answers and guidance about Abu Dhabi property services.</small></div><div className="ask-field"><input placeholder="Ask a question — for example, How do I buy a property in Abu Dhabi?"/><button onClick={()=>go("support")}>Ask</button></div><div className="ask-human"><small>Prefer to speak with a person?</small><button onClick={()=>go("support")}>Chat with our team</button><button onClick={()=>go("support")}>Call Support</button></div></section>
   </main>
 }
