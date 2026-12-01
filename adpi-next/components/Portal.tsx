@@ -67,7 +67,7 @@ function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:st
       </div>
     </section>
     <section className="pdf-connect"><img src={`${A}/assets/connect-intro-v1.png`} alt="Connect your existing accounts"/><img src={`${A}/assets/connect-uaepass-v1.png`} alt="UAE PASS"/><img src={`${A}/assets/connect-tamm-v1.png`} alt="TAMM"/><img src={`${A}/assets/connect-dari-v1.png`} alt="DARI ADREC"/></section>
-    <section className="pdf-ask"><b>✦ {t.ask}</b><input placeholder="Ask a question — for example, How do I buy a property in Abu Dhabi?"/><button onClick={()=>go("support")}>Ask ›</button><button>Chat with our team / Call Support</button></section>
+    <section className="pdf-ask"><div className="ask-label"><b>✦ {t.ask}</b><small>Instant answers and guidance about Abu Dhabi property services.</small></div><div className="ask-field"><input placeholder="Ask a question — for example, How do I buy a property in Abu Dhabi?"/><button onClick={()=>go("support")}>Ask</button></div><div className="ask-human"><small>Prefer to speak with a person?</small><button onClick={()=>go("support")}>Chat with our team</button><button onClick={()=>go("support")}>Call Support</button></div></section>
   </main>
 }
 
