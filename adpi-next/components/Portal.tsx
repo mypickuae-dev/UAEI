@@ -27,11 +27,71 @@ const arabicText:Record<string,string>={
  "DEMO RECEIPT READY":"الإيصال التجريبي جاهز","Your request is recorded":"تم تسجيل طلبك","Official verification is awaiting. ADPI will keep evidence, status and next steps together.":"التحقق الرسمي قيد الانتظار. سيجمع ADPI الأدلة والحالة والخطوات التالية.","Track this application →":"متابعة هذا الطلب","Print receipt":"طباعة الإيصال","PERSONAL WORKSPACE":"مساحة العمل الشخصية","My Applications":"طلباتي","Reference":"المرجع","Service":"الخدمة","Property":"العقار","Status":"الحالة","View":"عرض","Documents under review":"المستندات قيد المراجعة","Ready":"جاهز","AI + HUMAN ACCOUNTABILITY":"الذكاء الاصطناعي والمساءلة البشرية","Grounded guidance with a clear path to a human specialist.":"إرشاد موثوق مع مسار واضح إلى مختص بشري.","Send":"إرسال","Escalate to a human property specialist":"التصعيد إلى مختص عقاري بشري"
 };
 const originalText=new WeakMap<Node,string>();
+Object.assign(arabicText,{
+ "Search properties, services, areas or ask a question…":"ابحث عن عقارات أو خدمات أو مناطق أو اطرح سؤالاً…",
+ "Ask a question — for example, How do I buy a property in Abu Dhabi?":"اطرح سؤالاً — مثلاً: كيف أشتري عقاراً في أبوظبي؟",
+ "Search by area, project, developer or property ID":"ابحث حسب المنطقة أو المشروع أو المطور أو رقم العقار",
+ "How can ADPI help?":"كيف يمكن لـ ADPI مساعدتك؟",
+ "All areas":"جميع المناطق","All types":"جميع الأنواع","Apartment":"شقة","Villa":"فيلا","Office":"مكتب",
+ "Saadiyat Cultural Residence":"مسكن السعديات الثقافي","Yas Waterfront Home":"منزل واجهة ياس البحرية","Al Reem Marina Residence":"مسكن مارينا الريم",
+ "Hudayriyat Garden Villa":"فيلا حديقة الحديريات","Masdar Green Offices":"مكاتب مصدر الخضراء","Al Raha Beach Residence":"مسكن شاطئ الراحة",
+ "Al Maryah Waterfront Apartment":"شقة واجهة المارية البحرية","Corniche Sea View Residence":"مسكن بإطلالة بحرية على الكورنيش","Khalifa City Garden Villa":"فيلا حديقة مدينة خليفة",
+ "Al Raha Canal Residence":"مسكن قناة الراحة","Masdar Sustainable Townhouse":"تاون هاوس مصدر المستدام","Al Reem Skyline Residence":"مسكن أفق الريم",
+ "Saadiyat Island":"جزيرة السعديات","Yas Island":"جزيرة ياس","Al Reem Island":"جزيرة الريم","Hudayriyat Island":"جزيرة الحديريات",
+ "Masdar City":"مدينة مصدر","Al Raha Beach":"شاطئ الراحة","Al Maryah Island":"جزيرة المارية","Abu Dhabi Corniche":"كورنيش أبوظبي","Khalifa City":"مدينة خليفة",
+ "Premium living with verified project information, waterfront access and connected services.":"معيشة راقية مع معلومات مشروع موثقة وإطلالة بحرية وخدمات مترابطة.",
+ "Developers, project details and status (illustrative)":"المطورون وتفاصيل المشروع وحالته (توضيحي)",
+ "Title type and ownership rules for overseas investors":"نوع سند الملكية وقواعد التملك للمستثمرين الدوليين",
+ "Listing compliance and permitted marketing":"امتثال الإعلان والتسويق المسموح به",
+ "Typical government and service fees (illustrative)":"الرسوم الحكومية ورسوم الخدمات المعتادة (توضيحي)",
+ "Check your eligibility based on current rules (illustrative)":"تحقق من أهليتك وفق القواعد الحالية (توضيحي)",
+ "No matching properties. Adjust the filters.":"لا توجد عقارات مطابقة. عدّل خيارات التصفية.",
+ "Open full Google Maps":"فتح خرائط Google كاملة","Change the area filter to update the map location.":"غيّر فلتر المنطقة لتحديث موقع الخريطة.",
+ "Google map · Abu Dhabi":"خريطة Google · أبوظبي","Five-second illustrative property preview.":"معاينة توضيحية للعقار لمدة خمس ثوانٍ.",
+ "Price: Low to high":"السعر: من الأقل إلى الأعلى","Remove":"إزالة","Continue with selection →":"المتابعة بالعقار المحدد",
+ "Your full name":"اسمك الكامل","name@example.com":"name@example.com"
+ ,"Allow credit bureau report":"السماح بتقرير الائتمان","Browse the market and retain a property first.":"تصفح السوق وحدد عقاراً أولاً.","Buy & sell":"الشراء والبيع",
+ "Choose a service once. ADPI keeps your identity, consent and evidence connected.":"اختر الخدمة مرة واحدة، وسيحافظ ADPI على ترابط هويتك وموافقتك وأدلتك.",
+ "Choose and proceed":"اختر وتابع","Compare an indicative route before entering the controlled request journey.":"قارن المسار التوضيحي قبل بدء رحلة الطلب المنظمة.",
+ "Complete checks":"إكمال عمليات التحقق","Complete investor suitability and KYC checks":"إكمال ملاءمة المستثمر ومتطلبات اعرف عميلك",
+ "Complete payment as per agreed terms":"إكمال الدفع وفق الشروط المتفق عليها","Demo guidance: compare verified evidence, confirm your identity and retain the property before submitting a request.":"إرشاد تجريبي: قارن الأدلة الموثقة وأكد هويتك وحدد العقار قبل تقديم الطلب.",
+ "Explore payment options":"استكشف خيارات الدفع","FINANCE & ESCROW":"التمويل وحساب الضمان","Finance Readiness & Investor Protection":"الجاهزية التمويلية وحماية المستثمر",
+ "Find a property that suits your goals":"اعثر على عقار يناسب أهدافك","Funding conditions":"شروط التمويل","Independent review":"مراجعة مستقلة",
+ "INVEST FROM ANYWHERE · DECIDE WITH CLARITY":"استثمر من أي مكان · واتخذ قرارك بوضوح","investment documents":"مستندات الاستثمار","land / project details":"تفاصيل الأرض / المشروع",
+ "MARKET INTELLIGENCE":"ذكاء السوق","ONE IDENTITY · EVERY PROPERTY JOURNEY":"هوية واحدة · لكل رحلة عقارية","Participating lenders assess":"تقييم جهات التمويل المشاركة",
+ "participation amount":"مبلغ المشاركة","PROPERTY DETAIL":"تفاصيل العقار","Property Discovery & Compare":"اكتشاف العقارات ومقارنتها",
+ "Property registration and ownership transfer":"تسجيل العقار ونقل الملكية","Provide required documents":"تقديم المستندات المطلوبة","Receive and compare offers":"استلام العروض ومقارنتها",
+ "Registration & records":"التسجيل والسجلات","Review documents and eligibility":"مراجعة المستندات والأهلية","Review title, developer, escrow and regulatory indicators before proceeding.":"راجع سند الملكية والمطور وحساب الضمان والمؤشرات التنظيمية قبل المتابعة.",
+ "Search trusted Abu Dhabi opportunities, compare evidence and retain your selection.":"ابحث عن فرص موثوقة في أبوظبي وقارن الأدلة واحتفظ باختيارك.",
+ "Select a property to continue":"اختر عقاراً للمتابعة","Sign agreements with confidence":"وقّع الاتفاقيات بثقة","Sign investment documents digitally":"وقّع مستندات الاستثمار رقمياً",
+ "Track requests, evidence and next steps without losing context.":"تابع الطلبات والأدلة والخطوات التالية دون فقدان السياق.","Transfer funds to authorised project account":"حوّل الأموال إلى حساب المشروع المعتمد",
+ "View key information and conditions":"راجع المعلومات والشروط الأساسية","Welcome to ADPI. Ask about buying, verification, finance or handover.":"مرحباً بك في ADPI. اسأل عن الشراء أو التحقق أو التمويل أو التسليم.",
+ "Your connected property services":"خدماتك العقارية المترابطة","Your selection is retained while ADPI guides identity, finance, contract and official follow-up.":"يتم الاحتفاظ باختيارك بينما يرشدك ADPI خلال الهوية والتمويل والعقد والمتابعة الرسمية."
+ ,"Discover verified homes":"اكتشف منازل موثقة","List and manage resale":"أدرج وأدر إعادة البيع","Explore trusted rentals":"استكشف عقارات إيجار موثوقة","Compare market opportunities":"قارن فرص السوق",
+ "Review joint ventures":"راجع المشاريع المشتركة","Mandates and project data":"التفويضات وبيانات المشاريع","Readiness and approvals":"الجاهزية والموافقات","Live indicative intelligence":"مؤشرات مباشرة توضيحية",
+ "Secure property records":"سجلات عقارية آمنة","Identity and ownership":"الهوية والملكية","Escrow visibility":"وضوح حساب الضمان","Evidence and records":"الأدلة والسجلات",
+ "Finance validation":"التحقق المالي","Protected settlement":"تسوية محمية","One evidence vault":"خزنة موحدة للأدلة","AI and human guidance":"إرشاد بالذكاء الاصطناعي ودعم بشري",
+ "Resident Buyer":"مشتري مقيم","International Investor":"مستثمر دولي","Broker or Partner":"وسيط أو شريك","Property advisor":"مستشار عقاري"
+});
+
+function translateArabic(value:string){
+ const clean=value.trim();
+ const direct=arabicText[clean];
+ if(direct)return direct;
+ if(/Ask a question/i.test(clean))return "اطرح سؤالاً — مثلاً: كيف أشتري عقاراً في أبوظبي؟";
+ if(/Search properties, services, areas/i.test(clean))return "ابحث عن عقارات أو خدمات أو مناطق أو اطرح سؤالاً…";
+ if(/^\d+ Bedroom /.test(clean))return clean.replace("Bedroom Apartment","غرفة نوم · شقة").replace("Bedroom Villa","غرفة نوم · فيلا").replace("Bedroom Office","غرفة نوم · مكتب");
+ if(/^\d+ Beds$/.test(clean))return clean.replace("Beds","غرف");
+ if(/^\d+ Baths$/.test(clean))return clean.replace("Baths","حمامات");
+ if(/^Compare \(\d+\)$/.test(clean))return clean.replace("Compare","مقارنة");
+ if(/^\d+ selected to compare$/.test(clean))return clean.replace("selected to compare","عقار محدد للمقارنة");
+ return clean.replaceAll("AED","درهم").replace(" / year"," / سنة").replace(" bedrooms"," غرف نوم");
+}
 function applyLocale(locale:Locale){
  const root=document.querySelector(".portal");if(!root)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node:Node|null;
- while(node=walker.nextNode()){const current=node.nodeValue||"";if(!originalText.has(node))originalText.set(node,current);const source=originalText.get(node)||current;const clean=source.trim();if(!clean)continue;const translated=locale==="ar"?(arabicText[clean]||clean):clean;const next=source.replace(clean,translated);if(current!==next)node.nodeValue=next}
- root.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>("input[placeholder],textarea[placeholder]").forEach(el=>{const key="originalPlaceholder";if(!el.dataset[key])el.dataset[key]=el.placeholder;el.placeholder=locale==="ar"?(arabicText[el.dataset[key]!]||el.dataset[key]!):el.dataset[key]!});
+ while(node=walker.nextNode()){const current=node.nodeValue||"";if(!originalText.has(node))originalText.set(node,current);const source=originalText.get(node)||current;const clean=source.trim();if(!clean)continue;const translated=locale==="ar"?translateArabic(clean):clean;const next=source.replace(clean,translated);if(current!==next)node.nodeValue=next}
+ root.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>("input[placeholder],textarea[placeholder]").forEach(el=>{const key="originalPlaceholder";if(!el.dataset[key])el.dataset[key]=el.placeholder;el.placeholder=locale==="ar"?translateArabic(el.dataset[key]!):el.dataset[key]!});
 }
 
 function GoldIcon({children}:{children:React.ReactNode}) { return <span className="gold-icon">{children}</span> }
