@@ -118,6 +118,17 @@
 .pdf-connect{background:#fff;border-bottom:1px solid #d7c49b}.pdf-ask{background:linear-gradient(90deg,#111f2d,#202a37);display:grid;grid-template-columns:260px minmax(420px,1fr) minmax(390px,.72fr);gap:20px;padding:12px 2.8vw}.ask-label{display:flex;flex-direction:column;gap:3px}.ask-label b{min-width:0}.ask-label small,.ask-human small{color:#d5dbe1;line-height:1.3}.ask-field{height:50px;display:grid;grid-template-columns:1fr 92px;overflow:hidden;border-radius:8px;background:#fff}.ask-field input{width:100%;height:50px;border-radius:0;color:#24384a}.ask-field button{height:50px;border-radius:0;background:linear-gradient(135deg,#e8c66d,#b77914)!important;color:#14283a!important}.ask-human{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ask-human small{grid-column:1/-1}.ask-human button{height:38px;padding:0 12px}
 @media(max-width:1600px){.brand{min-width:330px;width:330px}.site-header{padding-inline:18px;gap:12px}.site-header nav button{padding-inline:10px;font-size:14px}.header-actions button{padding:10px 12px}.pdf-dashboard{width:76vw}.pdf-quick{gap:8px}}
 .portal>footer{display:none}
+
+/* Dubai homepage hero supplied by the user. Keep the full 16:9 frame visible:
+   no crop, no stretch, no blur and no colour overlay. */
+.pdf-home .pdf-hero{
+  min-height:max(650px,56.25vw);
+  background-image:url('/emirates/dubai/assets/dpi-dubai-home-burj-v1.png');
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:no-repeat;
+  background-color:#241b29;
+}
 .inner-hero{background-image:linear-gradient(90deg,rgba(255,250,240,.92) 4%,rgba(255,250,240,.56) 52%,rgba(255,250,240,.12)),url('/emirates/dubai/assets/hero-clear-v2.png');background-position:center 46%;background-size:cover}.inner-hero h1{font-family:"Times New Roman",Times,serif;font-weight:500;letter-spacing:-.025em}.access-grid>button .persona-icon{width:78px;height:78px;stroke:#a97016;stroke-width:2}.access-grid>button{background:rgba(255,252,246,.94);border-color:#d1ad5e}.access-grid>button h3{font-family:"Times New Roman",Times,serif;font-weight:500}.access-grid>button b{background:rgba(255,255,255,.88)}
 @media(max-width:1350px){.pdf-ask{grid-template-columns:210px 1fr}.ask-human{grid-column:1/-1;grid-template-columns:auto 190px 190px;align-items:center}.ask-human small{grid-column:auto}.pdf-connect{grid-template-columns:1.45fr .8fr .82fr 1.15fr}}
 
