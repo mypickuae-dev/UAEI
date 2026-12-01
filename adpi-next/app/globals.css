@@ -73,3 +73,28 @@
   .site-header{gap:14px;padding-inline:20px}.brand{min-width:315px}.brand>span{font-size:46px}.brand b{font-size:16px}.site-header nav button{padding-inline:11px;font-size:13px}.header-actions button,.back{padding:10px 11px}
   .home-grid{width:80vw!important}.home .promise{width:17vw;font-size:22px}
 }
+
+/* Isolated PDF homepage: these selectors do not inherit any of the legacy
+   hero/grid positioning rules above. */
+.pdf-home{background:#f7f0e3}
+.pdf-hero{position:relative;min-height:650px;padding:16px 2.5vw 20px;overflow:hidden;border-bottom:1px solid #c9952a;background:linear-gradient(180deg,rgba(255,251,242,.08),rgba(255,251,242,.03)),url('/emirates/abu-dhabi/assets/hero-clear-v2.png') center/cover no-repeat}
+.pdf-intro{position:relative;z-index:2;text-align:center;max-width:1500px;margin:0 auto}
+.pdf-intro h1{margin:0;font:700 clamp(43px,3.3vw,61px)/1.02 Playfair,Georgia,serif;color:#101820;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pdf-arabic{margin:3px 0 0;font-size:clamp(23px,1.8vw,32px);line-height:1.15;color:#111}
+.pdf-subtitle{margin:5px auto 13px;font-size:17px;color:#172c3c}
+.pdf-search{height:58px;max-width:850px;margin:0 auto;display:flex;align-items:center;overflow:hidden;border:1px solid rgba(197,145,38,.72);border-radius:15px;background:#fff;box-shadow:0 15px 34px -25px #10263a}
+.pdf-search>span{font-size:27px;padding:0 17px}.pdf-search input{min-width:0;flex:1;border:0;outline:0;font-size:16px;color:#183047}.pdf-search i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 25%,#f8d88a,#a87014)}
+.pdf-search button{align-self:stretch;width:170px;border:0;border-left:1px solid #e3d8c1;background:#fff;font-weight:800}
+.pdf-quick{max-width:850px;margin:8px auto 0;display:grid;grid-template-columns:1.35fr .8fr .9fr 1fr .85fr 1.15fr;gap:7px}
+.pdf-quick button{height:39px;border:1px solid #d8b969;border-radius:999px;background:rgba(255,255,255,.95);font-weight:700}.pdf-quick button:first-child,.pdf-quick button:nth-child(4){color:#fff;background:linear-gradient(135deg,#e7c663,#a97315)}
+.pdf-promise{position:absolute;z-index:2;left:2.8vw;bottom:36px;margin:0;width:17vw;color:#fff;font:700 clamp(22px,1.55vw,29px)/1.22 Playfair,Georgia,serif;text-align:left;text-shadow:0 2px 9px #000,0 0 2px #000}
+.pdf-dashboard{position:relative;z-index:3;width:min(1320px,79vw);margin:14px 0 0 auto;display:grid;grid-template-columns:1.42fr 1fr;gap:16px;align-items:stretch}
+.pdf-services,.pdf-persona{min-height:360px;border:1px solid rgba(201,154,50,.58);border-radius:15px;background:rgba(255,253,248,.95);box-shadow:0 22px 48px -30px #000;backdrop-filter:blur(12px)}
+.pdf-services{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);overflow:hidden}
+.pdf-services button{position:relative;min-height:88px;padding:6px;border:0;border-right:1px solid #e3d5b7;border-bottom:1px solid #e3d5b7;background:transparent;display:grid;place-items:center}.pdf-services button:hover{background:linear-gradient(145deg,#fff8da,#eed184)}.pdf-services button b{font-size:12px}.pdf-services button>span:last-child{position:absolute;right:8px;color:#9d690d}
+.pdf-services .gold-icon,.pdf-persona .gold-icon{width:47px;height:47px;font-size:24px;border-radius:50%}
+.pdf-persona{padding:11px;display:flex;flex-direction:column}.pdf-persona h2,.pdf-persona h3{margin:0 0 7px;font:700 24px/1.1 Playfair,Georgia,serif}.pdf-persona-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1}.pdf-persona-row button{min-height:145px;padding:8px 6px;border:1px solid #d8c69d;border-radius:11px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.pdf-persona-row button:hover{border-color:#b47b18;box-shadow:inset 0 0 20px #fff1b8}.pdf-persona-row b{font-size:14px}.pdf-persona-row small{font-size:10px;line-height:1.25;color:#617487}
+.pdf-persona h3{margin-top:7px}.pdf-persona ul{list-style:none;margin:0 0 7px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.pdf-persona li{padding:7px;border:1px solid #e2d5b8;border-radius:8px;font-size:10px;font-weight:700}.pdf-cta{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pdf-cta button{height:43px;border:1px solid #c99a32;border-radius:9px;background:#fff;font-weight:800}
+.pdf-connect{min-height:70px;padding:12px 3vw;display:flex;align-items:center;gap:34px;border-top:1px solid #ddd;background:#fff}.pdf-connect span{font-weight:800}.pdf-connect small{margin-left:auto}
+.pdf-ask{min-height:82px;padding:13px 3vw;display:flex;align-items:center;gap:24px;background:#0b2235;color:#fff}.pdf-ask b{min-width:150px;color:#f1cd70;font:700 22px Playfair,Georgia,serif}.pdf-ask input{height:47px;min-width:0;flex:1;padding:0 15px;border:0;border-radius:8px}.pdf-ask button{height:47px;padding:0 25px;border:1px solid #c99a32;border-radius:8px;background:transparent;color:#fff;font-weight:700}.pdf-ask button:first-of-type{background:linear-gradient(135deg,#e8c66d,#b77914);color:#14283a}
+@media(max-width:1450px){.pdf-dashboard{width:82vw}.pdf-promise{width:15vw;font-size:20px}.pdf-intro h1{font-size:48px}.pdf-services button{min-height:84px}.pdf-persona-row button{min-height:138px}}

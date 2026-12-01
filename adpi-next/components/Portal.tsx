@@ -42,10 +42,29 @@ export default function Portal(){
   </div>
 }
 
-function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:string)=>void}){ const [q,setQ]=useState(""); return <main className="home">
-  <section className="hero"><div className="hero-copy"><p className="eyebrow">ABU DHABI PROPERTY INTELLIGENCE</p><h1>{t.title}</h1><p className="arabic-title">نقرة واحدة. رحلة واحدة. رؤية واحدة.</p><p>{t.sub}</p><form onSubmit={e=>{e.preventDefault();setQuery(q);go("discover")}}><span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.search}/><i>◉</i><button>{t.all}⌄</button></form><div className="quick"><button>● Abu Dhabi City</button><button>Al Ain</button><button>Al Dhafra</button><button>◉ {t.personal}</button><button>{t.business}</button><button>▦ {t.all}</button></div><p className="promise">Properties.<br/>People.<br/>Possibilities.<br/><b>A brighter Abu Dhabi.</b></p></div>
-  <div className="home-grid"><section className="service-grid">{services.map((s,i)=><button key={s[1]} onClick={()=>go(i<4?"discover":i<8?"finance":i===15?"support":"journey")}><GoldIcon>{s[0]}</GoldIcon><b>{s[1]}</b><span>›</span></button>)}</section><section className="persona"><h2>I am a…</h2><div className="persona-row"><button onClick={()=>go("access")}><GoldIcon>♙</GoldIcon><b>Emirati Citizen</b><small>Access tailored services and information</small></button><button onClick={()=>go("access")}><GoldIcon>▥</GoldIcon><b>UAE Resident</b><small>Manage your property journey</small></button><button onClick={()=>go("access")}><GoldIcon>◎</GoldIcon><b>Overseas Investor / Visitor</b><small>Explore Abu Dhabi opportunities</small></button></div><h3>A simpler property journey</h3><ul><li>▤ Fewer repeated forms</li><li>● Clear fees before payment</li><li>◇ Evidence you can review</li><li>↗ Track every step</li></ul><div className="cta-row"><button className="gold" onClick={()=>go("access")}>{t.create}</button><button onClick={()=>go("discover")}>{t.guest}</button></div></section></div></section>
-  <section className="connect"><b>✦ Connect your existing accounts</b><span>◎ UAE PASS</span><span>✧ TAMM</span><span>▥ DARI / ADREC</span><small>Proposed connections — subject to approval</small></section><section className="ask"><b>✦ {t.ask}</b><input placeholder="Ask a question — for example, How do I buy a property in Abu Dhabi?"/><button onClick={()=>go("support")}>Ask ›</button><button>Chat with our team / Call Support</button></section></main> }
+function Home({t,go,setQuery}:{t:typeof tr.en;go:(s:Screen)=>void;setQuery:(s:string)=>void}){
+  const [q,setQ]=useState("");
+  return <main className="pdf-home">
+    <section className="pdf-hero">
+      <div className="pdf-intro">
+        <h1>{t.title}</h1>
+        <p className="pdf-arabic">نقرة واحدة. رحلة واحدة. رؤية واحدة.</p>
+        <p className="pdf-subtitle">{t.sub}</p>
+        <form className="pdf-search" onSubmit={e=>{e.preventDefault();setQuery(q);go("discover")}}>
+          <span>⌕</span><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.search}/><i>◉</i><button>{t.all}⌄</button>
+        </form>
+        <div className="pdf-quick"><button>● Abu Dhabi City</button><button>Al Ain</button><button>Al Dhafra</button><button>◉ {t.personal}</button><button>{t.business}</button><button>▦ {t.all}</button></div>
+      </div>
+      <p className="pdf-promise">Properties.<br/>People.<br/>Possibilities.<br/><b>A brighter Abu Dhabi.</b></p>
+      <div className="pdf-dashboard">
+        <section className="pdf-services">{services.map((s,i)=><button key={s[1]} onClick={()=>go(i<4?"discover":i<8?"finance":i===15?"support":"journey")}><GoldIcon>{s[0]}</GoldIcon><b>{s[1]}</b><span>›</span></button>)}</section>
+        <section className="pdf-persona"><h2>I am a…</h2><div className="pdf-persona-row"><button onClick={()=>go("access")}><GoldIcon>♙</GoldIcon><b>Emirati Citizen</b><small>Access tailored services and information</small></button><button onClick={()=>go("access")}><GoldIcon>▥</GoldIcon><b>UAE Resident</b><small>Manage your property journey</small></button><button onClick={()=>go("access")}><GoldIcon>◎</GoldIcon><b>Overseas Investor / Visitor</b><small>Explore Abu Dhabi opportunities</small></button></div><h3>A simpler property journey</h3><ul><li>▤ Fewer repeated forms</li><li>● Clear fees before payment</li><li>◇ Evidence you can review</li><li>↗ Track every step</li></ul><div className="pdf-cta"><button className="gold" onClick={()=>go("access")}>{t.create}</button><button onClick={()=>go("discover")}>{t.guest}</button></div></section>
+      </div>
+    </section>
+    <section className="pdf-connect"><b>✦ Connect your existing accounts</b><span>◎ UAE PASS</span><span>✧ TAMM</span><span>▥ DARI / ADREC</span><small>Proposed connections — subject to approval</small></section>
+    <section className="pdf-ask"><b>✦ {t.ask}</b><input placeholder="Ask a question — for example, How do I buy a property in Abu Dhabi?"/><button onClick={()=>go("support")}>Ask ›</button><button>Chat with our team / Call Support</button></section>
+  </main>
+}
 
 function Access({role,setRole,go}:{role:string;setRole:(v:string)=>void;go:(s:Screen)=>void}){ const cards=[["♙","Emirati Citizen","For UAE nationals accessing property services and benefits."],["▥","UAE Resident","For residents with Emirates ID."],["◎","Overseas Investor / Visitor","For international investors, buyers and visitors."]]; return <PageHero kicker="ONE CONNECTED PROPERTY ECOSYSTEM" title="Choose your ADPI access" text="One portal · three personalised journeys"><div className="access-grid">{cards.map((c,i)=><button key={c[1]} className={role===c[1]?"selected":""} onClick={()=>{setRole(i===0?"Emirati Citizen":i===1?"Resident Buyer":"International Investor");go("profile")}}><GoldIcon>{c[0]}</GoldIcon><h3>{c[1]}</h3><p>{c[2]}</p><b>{i<2?"Continue with UAE PASS →":"Register with Passport →"}</b></button>)}</div><button className="guest-wide" onClick={()=>go("discover")}><b>Just exploring?</b><span>Browse public information and market examples without signing in.</span><strong>Continue as guest →</strong></button></PageHero> }
 
