@@ -13,9 +13,9 @@ const tr = {
 
 function GoldIcon({children}:{children:React.ReactNode}) { return <span className="gold-icon">{children}</span> }
 function PersonaIcon({type}:{type:"emirati"|"resident"|"visitor"}){
-  if(type==="emirati") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M21 20c1-8 5-12 11-12s10 4 11 12l4 7-6-2v15c0 7-4 13-9 13s-9-6-9-13V25l-6 2 4-7Z"/><path d="M25 20h14M27 30c3 2 7 2 10 0M18 56c4-6 9-9 14-9s10 3 14 9"/></svg>;
-  if(type==="resident") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="10"/><path d="M15 56c0-13 7-21 17-21s17 8 17 21H15Z"/></svg>;
-  return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><path d="M9 32h46M32 9c8 7 12 15 12 23S40 48 32 55M32 9c-8 7-12 15-12 23s4 16 12 23M32 9v46"/></svg>;
+  if(type==="emirati") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M21 21 25 9h14l4 12 7 12-9-5v18l-9 8-9-8V28l-9 5 7-12Z"/><path d="M25 18h14M27 24c3 2 7 2 10 0M28 34h8"/></svg>;
+  if(type==="resident") return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="9"/><path d="M16 55v-7c0-10 6-17 16-17s16 7 16 17v7H16Z"/></svg>;
+  return <svg className="persona-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c7 6 11 14 11 22s-4 16-11 22M32 10c-7 6-11 14-11 22s4 16 11 22M32 10v44"/></svg>;
 }
 
 export default function Portal(){
