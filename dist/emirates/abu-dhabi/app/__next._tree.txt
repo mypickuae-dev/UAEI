@@ -1,4 +1,4 @@
-:HL["/emirates/abu-dhabi/_next/static/chunks/2xx_whx8m2d6f.css","style"]
+:HL["/emirates/abu-dhabi/_next/static/chunks/023a46t7dggso.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"app","h":96,"c":"$Q2"}]]
-0:{"b":"BLocz-KtV97FVc0C9ozx9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"h5ivuI8Ipi0B-4x80fFg3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
