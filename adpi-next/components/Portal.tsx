@@ -72,6 +72,8 @@ Object.assign(arabicText,{
  "Secure property records":"سجلات عقارية آمنة","Identity and ownership":"الهوية والملكية","Escrow visibility":"وضوح حساب الضمان","Evidence and records":"الأدلة والسجلات",
  "Finance validation":"التحقق المالي","Protected settlement":"تسوية محمية","One evidence vault":"خزنة موحدة للأدلة","AI and human guidance":"إرشاد بالذكاء الاصطناعي ودعم بشري",
  "Resident Buyer":"مشتري مقيم","International Investor":"مستثمر دولي","Broker or Partner":"وسيط أو شريك","Property advisor":"مستشار عقاري"
+ ,"Eligibility and official evidence checked before commitment.":"تم التحقق من الأهلية والأدلة الرسمية قبل الالتزام.",
+ "Information is illustrative and not a guarantee.":"المعلومات توضيحية ولا تمثل ضماناً.","sq ft":"قدم مربع"
 });
 
 function translateArabic(value:string){
@@ -80,12 +82,14 @@ function translateArabic(value:string){
  if(direct)return direct;
  if(/Ask a question/i.test(clean))return "اطرح سؤالاً — مثلاً: كيف أشتري عقاراً في أبوظبي؟";
  if(/Search properties, services, areas/i.test(clean))return "ابحث عن عقارات أو خدمات أو مناطق أو اطرح سؤالاً…";
+ if(/Video Tour/i.test(clean))return clean.replace("Video Tour","جولة فيديو");
+ if(/Book Viewing/i.test(clean))return clean.replace("Book Viewing","حجز معاينة");
  if(/^\d+ Bedroom /.test(clean))return clean.replace("Bedroom Apartment","غرفة نوم · شقة").replace("Bedroom Villa","غرفة نوم · فيلا").replace("Bedroom Office","غرفة نوم · مكتب");
  if(/^\d+ Beds$/.test(clean))return clean.replace("Beds","غرف");
  if(/^\d+ Baths$/.test(clean))return clean.replace("Baths","حمامات");
  if(/^Compare \(\d+\)$/.test(clean))return clean.replace("Compare","مقارنة");
  if(/^\d+ selected to compare$/.test(clean))return clean.replace("selected to compare","عقار محدد للمقارنة");
- return clean.replaceAll("AED","درهم").replace(" / year"," / سنة").replace(" bedrooms"," غرف نوم");
+ return clean.replaceAll("AED","درهم").replaceAll("Abu Dhabi","أبوظبي").replace(" / year"," / سنة").replace(" bedrooms"," غرف نوم").replace(" sq ft"," قدم مربع");
 }
 function applyLocale(locale:Locale){
  const root=document.querySelector(".portal");if(!root)return;
