@@ -6,8 +6,8 @@ hit('ref-home','Home',"route('home')"),hit('ref-services','Services',"route('ser
 function exactIdentityReference(){return canvas('adpi-reference-identity-v3.jpg','identity-reference',[
 hit('ref-id-citizen','Continue as Emirati Citizen',"S.role='citizen';S.adpiRegistrationStep=1;render()"),hit('ref-id-resident','Continue as UAE Resident',"S.role='buyer';S.adpiRegistrationStep=1;render()"),hit('ref-id-investor','Register as Overseas Investor or Visitor',"S.role='investor';S.adpiRegistrationStep=1;render()"),hit('ref-id-guest','Browse as guest',"guestDemo('property')"),hit('ref-id-profile','Continue to profile',"S.adpiRegistrationStep=1;render()"),hit('ref-id-back','Back to services',"route('home')")]);}
 const priorExactIdentity=exactIdentity;
-exactIdentity=function(){return S.adpiRegistrationStep===1?profileContinuation():exactIdentityReference()};
+exactIdentity=function(){return S.adpiRegistrationStep===1?profileContinuation():identitySelection()};
 const exactRenderBase=render;
-render=function(){exactRenderBase();const exact=S.route==='home'||(S.route==='register'&&S.adpiRegistrationStep!==1);document.body.classList.toggle('adpi-exact-canvas',exact);const top=document.getElementById('topbar');if(top){top.hidden=exact;top.style.setProperty('display',exact?'none':'','important')} };
+render=function(){exactRenderBase();const exact=S.route==='home';document.body.classList.toggle('adpi-exact-canvas',exact);const top=document.getElementById('topbar');if(top){top.hidden=exact;top.style.setProperty('display',exact?'none':'','important')} };
 render();
 })();
