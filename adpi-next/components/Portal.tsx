@@ -227,6 +227,7 @@ export default function Portal(){
       <div className="header-actions"><a href="/" className="back">‹ {t.back}</a><button onClick={()=>setLocale(locale==="en"?"ar":"en")}>{locale==="en"?"EN  |  العربية":"English  |  العربية"}</button><button onClick={()=>go("access")}>{t.login}</button><button className="gold" onClick={()=>go("access")}>{t.register}</button></div>
     </header>
     <aside className="side-service-launcher" aria-label="Open ADPI services"><button className={servicesOpen?"active":""} onClick={()=>setServicesOpen(v=>!v)}><span>☰</span><b>All Services</b></button></aside>
+    {servicesOpen&&<button className="services-dismiss-layer" aria-label="Close services menu" onClick={()=>setServicesOpen(false)}/>} 
     {servicesOpen&&<aside className="services-drawer" aria-label="ADPI services"><header><span><b>All Services</b><small>Choose a service to continue</small></span><button onClick={()=>setServicesOpen(false)} aria-label="Close services">×</button></header><div className="drawer-service-list">{services.map((s,i)=><button key={s[1]} onClick={()=>{setServicesOpen(false);go(i<4?"discover":i===4?"detail":i===6||i===12?"finance":i===15?"support":"hub")}}><b>{s[1]}</b><span>›</span></button>)}</div></aside>}
     {screen==="home"&&<Home t={t} locale={locale} go={go} setQuery={setQuery}/>} 
     {screen==="access"&&<Access role={role} setRole={setRole} go={go}/>} 

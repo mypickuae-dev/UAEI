@@ -1,3 +1,3 @@
-:HL["/emirates/abu-dhabi/_next/static/chunks/25ypzfp-2u7ii.css","style"]
+:HL["/emirates/abu-dhabi/_next/static/chunks/1fvfxgr2kg546.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"xC0JPY9qx4h04x1AlWa7U","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xEoUvz15SkXpPivZcthaG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
